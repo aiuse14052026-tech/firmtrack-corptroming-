@@ -1,0 +1,2740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CORPTROMING ADVISORS — FirmTrack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sidebar-bg: #041528;
+  --sidebar-hover: #0B2744;
+  --sidebar-active: #0B4DA2;
+  --sidebar-text: #7B93B0;
+  --sidebar-text-active: #ffffff;
+  --sidebar-width: 260px;
+  --header-height: 64px;
+  --accent: #0B4DA2;
+  --accent-light: #E3F0FF;
+  --accent-hover: #093D82;
+  --brand-blue: #0B4DA2;
+  --brand-blue-dark: #083870;
+  --brand-red: #D32F2F;
+  --brand-red-light: #EF5350;
+  --bg: #F0F4F8;
+  --surface: #FFFFFF;
+  --border: #E1E8F0;
+  --border-light: #EDF2F7;
+  --text-primary: #0D1B2A;
+  --text-secondary: #4A5D73;
+  --text-muted: #8899A8;
+  --red: #D32F2F;
+  --red-light: #FDECEA;
+  --yellow: #ED6C02;
+  --yellow-light: #FFF4E5;
+  --green: #2E7D32;
+  --green-light: #EDF7ED;
+  --blue: #1565C0;
+  --blue-light: #E3F2FD;
+  --purple: #7B1FA2;
+  --purple-light: #F3E5F5;
+  --orange: #E65100;
+  --orange-light: #FFF3E0;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-xs: 6px;
+  --font: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font); background: var(--bg); color: var(--text-primary); display: flex; height: 100vh; overflow: hidden; -webkit-font-smoothing: antialiased; }
+
+/* ── LOGIN ── */
+#login-screen {
+  position: fixed; inset: 0; z-index: 9999;
+  background: linear-gradient(135deg, #041528 0%, #0B4DA2 50%, #041528 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+#login-screen::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(ellipse at 30% 20%, rgba(11,77,162,0.3) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 80%, rgba(211,47,47,0.15) 0%, transparent 50%);
+}
+.login-card {
+  background: #fff; border-radius: 20px; box-shadow: 0 32px 100px rgba(0,0,0,0.4);
+  width: 440px; max-width: 95vw; padding: 48px 44px 40px; text-align: center;
+  animation: slideUp 0.35s ease; position:relative; z-index:1;
+}
+.login-logo { margin-bottom: 28px; }
+.login-logo-icon {
+  width: 72px; height: 72px; background: linear-gradient(135deg, var(--brand-blue), var(--brand-blue-dark));
+  border-radius: 16px; display: flex; align-items: center; justify-content: center;
+  font-size: 24px; font-weight: 800; color: #fff; margin: 0 auto 14px;
+  box-shadow: 0 8px 24px rgba(11,77,162,0.3);
+}
+.login-firm-name {
+  font-size: 24px; font-weight: 800; color: var(--brand-blue); letter-spacing: 2px;
+}
+.login-firm-sub {
+  font-size: 14px; font-weight: 700; color: var(--brand-blue); letter-spacing: 4px; margin-top: 2px;
+}
+.login-tagline {
+  font-size: 11px; color: var(--brand-red); font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; margin-top: 4px;
+}
+.login-divider {
+  width: 48px; height: 3px; background: linear-gradient(90deg, var(--brand-blue), var(--brand-red));
+  border-radius: 2px; margin: 20px auto;
+}
+#login-screen h2 { font-size: 18px; font-weight: 700; color: #0D1B2A; margin-bottom: 6px; }
+.login-sub { font-size: 13px; color: var(--text-secondary); margin-bottom: 28px; }
+.login-field { text-align: left; margin-bottom: 18px; }
+.login-field label { font-size: 11px; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.8px; }
+.login-field input {
+  width: 100%; padding: 12px 16px; border: 2px solid var(--border); border-radius: 10px;
+  font-size: 14px; font-family: var(--font); outline: none; transition: all 0.2s;
+  background: #F8FAFC; color: var(--text-primary);
+}
+.login-field input:focus { border-color: var(--brand-blue); box-shadow: 0 0 0 4px rgba(11,77,162,0.1); background: #fff; }
+.login-field input.login-error { border-color: var(--brand-red); }
+.login-err-msg { font-size: 12px; color: var(--brand-red); margin-top: 10px; min-height: 18px; font-weight: 600; }
+.login-btn {
+  width: 100%; padding: 14px; background: linear-gradient(135deg, var(--brand-blue), var(--accent-hover));
+  color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 700;
+  cursor: pointer; margin-top: 8px; transition: all 0.2s; letter-spacing: 0.5px;
+  font-family: var(--font); box-shadow: 0 4px 16px rgba(11,77,162,0.3);
+}
+.login-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(11,77,162,0.4); }
+.login-btn:active { transform: none; }
+.login-footer { font-size: 11px; color: var(--text-muted); margin-top: 24px; }
+.login-accent-bar {
+  height: 4px; background: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-red) 50%, var(--brand-blue) 100%);
+  border-radius: 0 0 20px 20px; margin: 32px -44px -40px;
+}
+
+/* ── SIDEBAR ── */
+#sidebar {
+  width: var(--sidebar-width); background: var(--sidebar-bg); display: flex; flex-direction: column;
+  flex-shrink: 0; height: 100vh; position: fixed; left: 0; top: 0; z-index: 100; transition: transform 0.25s ease;
+}
+.sidebar-logo { padding: 22px 20px 18px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.sidebar-logo .logo-mark { display: flex; align-items: center; gap: 12px; }
+.logo-icon {
+  width: 40px; height: 40px; background: linear-gradient(135deg, var(--brand-blue), var(--brand-blue-dark));
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 800; color: #fff; flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(11,77,162,0.3);
+}
+.logo-text { color: #fff; font-size: 15px; font-weight: 700; line-height: 1.2; letter-spacing: 1px; }
+.logo-sub { color: var(--sidebar-text); font-size: 10px; letter-spacing: 0.5px; text-transform: uppercase; }
+.sidebar-nav { flex: 1; padding: 14px 0; overflow-y: auto; }
+.nav-section-label { padding: 10px 20px 6px; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(123,147,176,0.4); }
+.nav-item {
+  display: flex; align-items: center; gap: 12px; padding: 11px 20px; cursor: pointer;
+  color: var(--sidebar-text); font-size: 13.5px; font-weight: 500; transition: all 0.15s;
+  position: relative; user-select: none; margin: 1px 8px; border-radius: 8px;
+}
+.nav-item:hover { background: var(--sidebar-hover); color: #C8D6E5; }
+.nav-item.active { background: var(--sidebar-active); color: #fff; font-weight: 600; box-shadow: 0 2px 8px rgba(11,77,162,0.3); }
+.nav-item .nav-icon { font-size: 16px; width: 22px; text-align: center; flex-shrink: 0; }
+.nav-item .badge { margin-left: auto; background: var(--red); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 10px; min-width: 18px; text-align: center; }
+.sidebar-footer { padding: 16px 20px; border-top: 1px solid rgba(255,255,255,0.06); color: var(--sidebar-text); font-size: 11px; }
+
+/* ── MAIN LAYOUT ── */
+#main-wrapper { margin-left: var(--sidebar-width); flex: 1; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+
+/* ── HEADER ── */
+#header {
+  height: var(--header-height); background: var(--surface); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 16px; padding: 0 28px; flex-shrink: 0;
+  position: sticky; top: 0; z-index: 50; backdrop-filter: blur(12px);
+}
+.header-title { font-size: 17px; font-weight: 700; color: var(--text-primary); flex-shrink: 0; }
+.header-search { flex: 1; max-width: 380px; position: relative; }
+.header-search input {
+  width: 100%; padding: 9px 14px 9px 38px; border: 2px solid var(--border); border-radius: 10px;
+  font-size: 13px; background: var(--bg); color: var(--text-primary); outline: none;
+  transition: all 0.2s; font-family: var(--font);
+}
+.header-search input:focus { border-color: var(--accent); background: #fff; box-shadow: 0 0 0 4px rgba(11,77,162,0.08); }
+.header-search .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 14px; }
+.header-right { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+.header-date { font-size: 12px; color: var(--text-secondary); font-weight: 500; }
+.notif-btn { position: relative; background: none; border: none; cursor: pointer; font-size: 20px; color: var(--text-secondary); padding: 4px; transition: color 0.15s; }
+.notif-btn:hover { color: var(--text-primary); }
+.notif-badge { position: absolute; top: -2px; right: -4px; background: var(--red); color: #fff; font-size: 9px; font-weight: 700; padding: 2px 5px; border-radius: 10px; min-width: 16px; text-align: center; font-family: var(--font); }
+.hamburger { display: none; background: none; border: none; cursor: pointer; font-size: 22px; color: var(--text-secondary); }
+
+/* ── CONTENT ── */
+#content { flex: 1; overflow-y: auto; padding: 28px; scroll-behavior: smooth; }
+
+/* ── SEARCH RESULTS ── */
+#search-results { display:none; position:absolute; top:calc(var(--header-height)); left:var(--sidebar-width); right:0; background:#fff; border-bottom:2px solid var(--border); padding:16px 28px; z-index:200; box-shadow:var(--shadow-lg); max-height:360px; overflow-y:auto; }
+#search-results.visible { display:block; }
+.search-result-group { margin-bottom:12px; }
+.search-result-group h4 { font-size:10px; font-weight:700; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.8px; margin-bottom:6px; }
+.search-result-item { padding:8px 12px; border-radius:var(--radius-xs); cursor:pointer; font-size:13px; display:flex; align-items:center; gap:8px; transition:all .12s; }
+.search-result-item:hover { background:var(--accent-light); color:var(--accent); }
+.search-result-item .ri-label { font-size:11px; color:var(--text-muted); margin-left:auto; }
+
+/* ── PAGE ELEMENTS ── */
+.page-header { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:24px; gap:12px; }
+.page-header h2 { font-size:22px; font-weight:800; letter-spacing:-0.3px; }
+.page-header .subtitle { font-size:13px; color:var(--text-secondary); margin-top:4px; font-weight:500; }
+.page-header-actions { display:flex; gap:10px; flex-shrink:0; align-items:center; }
+
+/* Buttons */
+.btn { display:inline-flex; align-items:center; gap:6px; padding:9px 18px; border-radius:var(--radius-sm); font-size:13px; font-weight:600; cursor:pointer; border:none; transition:all .15s; font-family:var(--font); }
+.btn-primary { background:var(--accent); color:#fff; box-shadow:0 2px 8px rgba(11,77,162,0.2); }
+.btn-primary:hover { background:var(--accent-hover); transform:translateY(-1px); box-shadow:0 4px 12px rgba(11,77,162,0.3); }
+.btn-secondary { background:var(--surface); color:var(--text-primary); border:1.5px solid var(--border); }
+.btn-secondary:hover { background:var(--bg); border-color:var(--accent); color:var(--accent); }
+.btn-danger { background:var(--red-light); color:var(--red); border:1.5px solid #EF9A9A; }
+.btn-danger:hover { background:var(--red); color:#fff; }
+.btn-sm { padding:6px 12px; font-size:12px; }
+.btn-icon { padding:6px 8px; }
+
+/* ── STAT CARDS (Dashboard) ── */
+.stat-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:16px; margin-bottom:24px; }
+.stat-card {
+  background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius); padding:20px;
+  box-shadow:var(--shadow-sm); position:relative; overflow:hidden; transition:all .2s;
+}
+.stat-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; }
+.stat-card:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); }
+.stat-card.blue::before { background:var(--blue); }
+.stat-card.green::before { background:var(--green); }
+.stat-card.red::before { background:var(--red); }
+.stat-card.yellow::before { background:var(--yellow); }
+.stat-card.purple::before { background:var(--purple); }
+.stat-card.accent::before { background:var(--accent); }
+.stat-card .stat-icon { font-size:24px; margin-bottom:10px; display:block; }
+.stat-card .stat-value { font-size:28px; font-weight:800; line-height:1; color:var(--text-primary); }
+.stat-card.red .stat-value { color:var(--red); }
+.stat-card .stat-label { font-size:11px; color:var(--text-secondary); margin-top:6px; font-weight:600; text-transform:uppercase; letter-spacing:0.4px; }
+
+/* ── CARDS ── */
+.card { background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-sm); overflow:hidden; }
+.card-header { padding:16px 20px 14px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
+.card-header h3 { font-size:14px; font-weight:700; }
+.card-header .card-meta { font-size:11px; color:var(--text-muted); font-weight:500; }
+.card-body { padding:0; }
+.card-body-pad { padding:20px; }
+
+/* Dashboard layouts */
+.dash-grid { display:grid; grid-template-columns:1fr 360px; gap:20px; margin-bottom:20px; }
+.dash-grid-bottom { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.dash-charts { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:20px; }
+
+/* ── CHART CONTAINERS ── */
+.chart-container { padding:20px; }
+.chart-container svg { width:100%; overflow:visible; }
+.chart-bar { transition: opacity .15s; cursor:pointer; }
+.chart-bar:hover { opacity:.85; }
+.chart-legend { display:flex; gap:16px; flex-wrap:wrap; padding:12px 20px 16px; border-top:1px solid var(--border); }
+.chart-legend-item { display:flex; align-items:center; gap:6px; font-size:11px; font-weight:600; color:var(--text-secondary); }
+.chart-legend-dot { width:10px; height:10px; border-radius:3px; }
+
+/* Alerts */
+.alert-item { display:flex; align-items:flex-start; gap:12px; padding:13px 20px; border-bottom:1px solid var(--border-light); font-size:13px; transition:background .1s; }
+.alert-item:hover { background:var(--bg); }
+.alert-item:last-child { border-bottom:none; }
+.alert-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; margin-top:5px; }
+.alert-dot.red { background:var(--red); }
+.alert-dot.yellow { background:var(--yellow); }
+.alert-dot.green { background:var(--green); }
+.alert-content { flex:1; }
+.alert-title { font-weight:600; color:var(--text-primary); }
+.alert-meta { color:var(--text-secondary); margin-top:2px; font-size:12px; }
+.alert-deadline { font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px; flex-shrink:0; }
+.alert-deadline.red { background:var(--red-light); color:var(--red); }
+.alert-deadline.yellow { background:var(--yellow-light); color:#9A3412; }
+.alert-deadline.green { background:var(--green-light); color:var(--green); }
+
+/* Pipeline */
+.pipeline-row { display:flex; gap:0; padding:16px 20px; align-items:stretch; }
+.pipeline-stage { flex:1; text-align:center; position:relative; padding:12px 6px; background:var(--bg); border:1.5px solid var(--border); border-right:none; transition:all .15s; }
+.pipeline-stage:first-child { border-radius:10px 0 0 10px; }
+.pipeline-stage:last-child { border-right:1.5px solid var(--border); border-radius:0 10px 10px 0; }
+.pipeline-stage:hover { background:var(--accent-light); border-color:var(--accent); z-index:1; }
+.pipeline-count { font-size:24px; font-weight:800; color:var(--accent); }
+.pipeline-label { font-size:10px; color:var(--text-secondary); margin-top:4px; font-weight:600; letter-spacing:.3px; }
+.pipeline-arrow { position:absolute; right:-8px; top:50%; transform:translateY(-50%); color:var(--text-muted); font-size:14px; z-index:1; }
+
+/* Tables */
+.data-table { width:100%; border-collapse:collapse; font-size:13px; }
+.data-table th { padding:11px 18px; text-align:left; background:var(--bg); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.4px; color:var(--text-secondary); border-bottom:1.5px solid var(--border); white-space:nowrap; }
+.data-table th.sortable { cursor:pointer; user-select:none; }
+.data-table th.sortable:hover { color:var(--accent); }
+.data-table th .sort-icon { margin-left:4px; opacity:.5; }
+.data-table th.sort-asc .sort-icon::after { content:' ↑'; }
+.data-table th.sort-desc .sort-icon::after { content:' ↓'; }
+.data-table td { padding:11px 18px; border-bottom:1px solid var(--border-light); color:var(--text-primary); }
+.data-table tr:last-child td { border-bottom:none; }
+.data-table tr:hover td { background:#F8FBFF; }
+.data-table .td-num { text-align:right; font-weight:600; font-family:var(--font-mono); font-size:12px; }
+.data-table .td-overdue { color:var(--red); font-weight:700; }
+.data-table .td-partner { font-weight:600; }
+.data-table .td-actions { white-space:nowrap; text-align:right; }
+
+/* Activity */
+.activity-item { display:flex; align-items:flex-start; gap:12px; padding:12px 20px; border-bottom:1px solid var(--border-light); font-size:13px; }
+.activity-item:last-child { border-bottom:none; }
+.activity-icon { width:32px; height:32px; border-radius:10px; background:var(--accent-light); color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; }
+.activity-body { flex:1; }
+.activity-title { font-weight:500; color:var(--text-primary); }
+.activity-meta { color:var(--text-muted); font-size:11.5px; margin-top:2px; }
+.activity-time { font-size:11px; color:var(--text-muted); white-space:nowrap; font-weight:500; }
+
+/* Pills */
+.stage-pill { display:inline-block; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:600; }
+.stage-pill.onboarded { background:#E0F2FE; color:#0369A1; }
+.stage-pill.assigned { background:#EDE9FE; color:#6D28D9; }
+.stage-pill.inprogress { background:#FFF7ED; color:#C2410C; }
+.stage-pill.review { background:#FEF3C7; color:#92400E; }
+.stage-pill.completed { background:var(--green-light); color:var(--green); }
+.stage-pill.invoiced { background:#F1F5F9; color:#334155; }
+.status-pill { display:inline-block; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:600; }
+.status-pill.active { background:var(--green-light); color:var(--green); }
+.status-pill.inactive { background:#F1F5F9; color:#64748B; }
+.priority-pill { display:inline-block; padding:3px 10px; border-radius:6px; font-size:11px; font-weight:700; }
+.priority-pill.High { background:var(--red-light); color:var(--red); }
+.priority-pill.Medium { background:var(--yellow-light); color:#92400E; }
+.priority-pill.Low { background:var(--green-light); color:var(--green); }
+.btype-pill { display:inline-block; padding:3px 10px; border-radius:6px; font-size:11px; font-weight:600; background:var(--accent-light); color:var(--accent); }
+
+/* Filters */
+.filters-bar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:18px; }
+.filter-input { padding:8px 14px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-size:13px; background:var(--surface); color:var(--text-primary); outline:none; font-family:var(--font); transition:all .15s; }
+.filter-input:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(11,77,162,0.08); }
+.filter-input.search-wide { min-width:220px; flex:1; }
+select.filter-input { cursor:pointer; }
+
+/* Pagination */
+.pagination { display:flex; align-items:center; gap:6px; padding:14px 20px; border-top:1px solid var(--border); justify-content:flex-end; }
+.pagination .page-info { font-size:12px; color:var(--text-secondary); margin-right:8px; font-weight:500; }
+.pagination button { padding:6px 12px; border:1.5px solid var(--border); background:var(--surface); border-radius:var(--radius-xs); font-size:12px; cursor:pointer; font-family:var(--font); transition:all .15s; color:var(--text-primary); font-weight:500; }
+.pagination button:hover:not(:disabled) { background:var(--accent); color:#fff; border-color:var(--accent); }
+.pagination button.active { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:700; }
+.pagination button:disabled { opacity:.4; cursor:not-allowed; }
+
+/* ── MODAL ── */
+.modal-backdrop { position:fixed; inset:0; background:rgba(4,21,40,0.5); backdrop-filter:blur(4px); z-index:500; display:flex; align-items:center; justify-content:center; padding:20px; animation:fadeIn .15s ease; }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+.modal { background:var(--surface); border-radius:16px; box-shadow:var(--shadow-lg); width:100%; max-width:640px; max-height:90vh; display:flex; flex-direction:column; animation:slideUp .2s ease; }
+@keyframes slideUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+.modal.modal-sm { max-width:440px; }
+.modal-header { padding:20px 24px 16px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; flex-shrink:0; }
+.modal-header h3 { font-size:17px; font-weight:700; }
+.modal-close { background:none; border:none; font-size:20px; cursor:pointer; color:var(--text-muted); padding:4px 8px; border-radius:6px; transition:all .15s; }
+.modal-close:hover { background:var(--bg); color:var(--text-primary); }
+.modal-body { padding:22px 24px; overflow-y:auto; flex:1; }
+.modal-footer { padding:16px 24px; border-top:1px solid var(--border); display:flex; justify-content:flex-end; gap:10px; flex-shrink:0; }
+
+/* Forms */
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.form-grid .full { grid-column:1/-1; }
+.form-group { display:flex; flex-direction:column; gap:6px; }
+.form-group label { font-size:12px; font-weight:600; color:var(--text-secondary); }
+.form-group label .req { color:var(--red); margin-left:2px; }
+.form-control { padding:9px 13px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-size:13px; color:var(--text-primary); font-family:var(--font); outline:none; transition:all .15s; background:var(--surface); width:100%; }
+.form-control:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(11,77,162,0.08); }
+.form-control.error { border-color:var(--red); }
+.form-control.error:focus { box-shadow:0 0 0 3px rgba(211,47,47,0.08); }
+textarea.form-control { resize:vertical; min-height:76px; }
+.field-error { font-size:11px; color:var(--red); margin-top:2px; display:none; font-weight:500; }
+.field-error.visible { display:block; }
+
+/* Toggle */
+.toggle-wrap { display:flex; align-items:center; gap:10px; }
+.toggle { position:relative; width:42px; height:24px; flex-shrink:0; }
+.toggle input { opacity:0; width:0; height:0; }
+.toggle-slider { position:absolute; inset:0; background:#CBD5E1; border-radius:24px; cursor:pointer; transition:all .2s; }
+.toggle-slider::before { content:''; position:absolute; width:18px; height:18px; left:3px; top:3px; background:#fff; border-radius:50%; transition:transform .2s; box-shadow:0 1px 3px rgba(0,0,0,.15); }
+.toggle input:checked+.toggle-slider { background:var(--green); }
+.toggle input:checked+.toggle-slider::before { transform:translateX(18px); }
+.toggle-label { font-size:13px; color:var(--text-primary); font-weight:500; }
+
+/* ── CLIENT DETAIL ── */
+.detail-back { display:inline-flex; align-items:center; gap:6px; color:var(--accent); cursor:pointer; font-size:13px; font-weight:600; margin-bottom:18px; padding:4px 0; }
+.detail-back:hover { text-decoration:underline; }
+.detail-profile-card { background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius); padding:24px; margin-bottom:20px; box-shadow:var(--shadow-sm); }
+.detail-profile-top { display:flex; align-items:flex-start; gap:18px; margin-bottom:20px; }
+.detail-avatar { width:56px; height:56px; border-radius:14px; background:linear-gradient(135deg,var(--accent),var(--accent-hover)); color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:800; flex-shrink:0; box-shadow:0 4px 12px rgba(11,77,162,0.2); }
+.detail-name { font-size:21px; font-weight:800; }
+.detail-sub { font-size:13px; color:var(--text-secondary); margin-top:4px; }
+.detail-actions { margin-left:auto; display:flex; gap:8px; }
+.detail-fields { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.detail-field label { font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:.4px; }
+.detail-field .val { font-size:13px; color:var(--text-primary); margin-top:4px; font-weight:500; }
+.detail-field .val.mono { font-family:var(--font-mono); letter-spacing:.5px; font-size:12px; }
+.detail-section { margin-bottom:20px; }
+.detail-section-title { font-size:14px; font-weight:700; margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+.detail-section-title::after { content:''; flex:1; height:1px; background:var(--border); }
+
+/* Payment summary */
+.payment-summary { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.payment-card { background:var(--bg); border:1.5px solid var(--border); border-radius:var(--radius-sm); padding:16px; text-align:center; }
+.payment-card .p-label { font-size:11px; color:var(--text-muted); text-transform:uppercase; font-weight:700; letter-spacing:.3px; }
+.payment-card .p-val { font-size:22px; font-weight:800; margin-top:6px; }
+.payment-card.green .p-val { color:var(--green); }
+.payment-card.red .p-val { color:var(--red); }
+.payment-card.blue .p-val { color:var(--accent); }
+
+/* Timeline */
+.timeline { position:relative; padding-left:22px; }
+.timeline::before { content:''; position:absolute; left:7px; top:4px; bottom:4px; width:2px; background:var(--border); }
+.timeline-item { position:relative; margin-bottom:16px; }
+.timeline-dot { position:absolute; left:-19px; top:4px; width:12px; height:12px; border-radius:50%; background:var(--accent); border:2px solid #fff; box-shadow:0 0 0 2px var(--accent); }
+.timeline-content { background:var(--bg); border:1.5px solid var(--border); border-radius:var(--radius-sm); padding:12px 16px; }
+.timeline-stage { font-weight:700; font-size:13px; }
+.timeline-meta { font-size:11px; color:var(--text-muted); margin-top:3px; }
+.timeline-note { font-size:12px; color:var(--text-secondary); margin-top:5px; font-style:italic; }
+
+/* Doc checklist */
+.doc-list { display:flex; flex-wrap:wrap; gap:6px; }
+.doc-chip { padding:5px 12px; border-radius:6px; font-size:12px; font-weight:500; cursor:pointer; transition:all .15s; }
+.doc-chip.received { background:var(--green-light); color:var(--green); }
+.doc-chip.received:hover { background:var(--green); color:#fff; }
+.doc-chip.pending { background:var(--red-light); color:var(--red); }
+.doc-chip.pending:hover { background:var(--red); color:#fff; }
+
+/* Partner detail */
+.partner-profile-card { background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius); padding:24px; margin-bottom:20px; box-shadow:var(--shadow-sm); }
+.partner-profile-top { display:flex; align-items:flex-start; gap:18px; }
+.partner-avatar { width:56px; height:56px; border-radius:50%; background:linear-gradient(135deg,var(--purple),#6A1B9A); color:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:800; flex-shrink:0; box-shadow:0 4px 12px rgba(123,31,162,0.2); }
+.perf-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:20px; }
+.perf-card { background:var(--bg); border:1.5px solid var(--border); border-radius:var(--radius-sm); padding:16px; text-align:center; }
+.perf-card .pc-label { font-size:11px; color:var(--text-muted); text-transform:uppercase; font-weight:700; }
+.perf-card .pc-val { font-size:30px; font-weight:800; margin-top:6px; }
+
+/* Confirm dialog */
+.confirm-text { font-size:14px; color:var(--text-primary); line-height:1.6; }
+.confirm-sub { font-size:12px; color:var(--text-muted); margin-top:8px; }
+
+/* Placeholder pages */
+.placeholder-page { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:400px; text-align:center; color:var(--text-muted); }
+.placeholder-page .ph-icon { font-size:52px; margin-bottom:14px; }
+.placeholder-page h3 { font-size:18px; font-weight:700; color:var(--text-secondary); }
+.placeholder-page p { margin-top:6px; font-size:14px; }
+.empty-state { padding:36px; text-align:center; color:var(--text-muted); font-size:13px; font-weight:500; }
+.empty-state .es-icon { font-size:40px; margin-bottom:10px; }
+
+/* Toast */
+.toast { position:fixed; bottom:28px; right:28px; background:#1E293B; color:#fff; padding:14px 20px; border-radius:12px; font-size:13px; font-weight:500; z-index:9999; box-shadow:var(--shadow-lg); animation:toastIn .25s ease; display:flex; align-items:center; gap:8px; }
+@keyframes toastIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:none} }
+.toast.success { border-left:4px solid var(--green); }
+.toast.error { border-left:4px solid var(--red); }
+
+/* NOTIFICATION DROPDOWN */
+.notif-dropdown{display:none;position:absolute;top:100%;right:0;width:380px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-lg);z-index:300;max-height:420px;overflow-y:auto;}
+.notif-dropdown.visible{display:block;}
+.notif-dropdown-header{padding:14px 18px;border-bottom:1px solid var(--border);font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center;}
+.notif-dropdown-item{padding:12px 18px;border-bottom:1px solid var(--border-light);cursor:pointer;transition:background .1s;}
+.notif-dropdown-item:last-child{border-bottom:none;}
+.notif-dropdown-item:hover{background:var(--bg);}
+.notif-item-title{font-size:13px;font-weight:600;}
+.notif-item-meta{font-size:11px;color:var(--text-muted);margin-top:3px;}
+.notif-item-badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;float:right;}
+.notif-item-badge.overdue{background:var(--red-light);color:var(--red);}
+.notif-item-badge.today{background:var(--orange-light);color:var(--orange);}
+
+/* WORK TABLE ROW COLORS */
+.data-table tr.row-overdue td{background:#FFF5F5;}
+.data-table tr.row-overdue:hover td{background:var(--red-light);}
+.data-table tr.row-dueSoon td{background:#FFFBEB;}
+.data-table tr.row-dueSoon:hover td{background:var(--yellow-light);}
+.data-table tr.row-completed td{background:#F0FDF4;}
+.data-table tr.row-completed:hover td{background:var(--green-light);}
+
+/* DEADLINE PILLS */
+.deadline-pill{display:inline-block;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:600;}
+.deadline-pill.overdue{background:var(--red-light);color:var(--red);}
+.deadline-pill.today{background:var(--orange-light);color:#C2410C;}
+.deadline-pill.soon{background:var(--yellow-light);color:#92400E;}
+.deadline-pill.ok{color:var(--text-secondary);}
+
+/* KANBAN */
+.kanban-board{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px;align-items:flex-start;}
+.kanban-col{flex:0 0 240px;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+.kanban-col-header{padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.kanban-col-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;}
+.kanban-col-count{background:var(--accent);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;}
+.kanban-cards{padding:10px;display:flex;flex-direction:column;gap:8px;min-height:60px;}
+.kanban-card{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:13px;cursor:pointer;transition:all .15s;}
+.kanban-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
+.kanban-card.overdue{border-left:3px solid var(--red);background:#FFF8F8;}
+.kanban-card.dueSoon{border-left:3px solid var(--yellow);background:#FFFDF0;}
+.kanban-card.completed{border-left:3px solid var(--green);}
+.kanban-card-client{font-size:12.5px;font-weight:700;color:var(--text-primary);margin-bottom:3px;}
+.kanban-card-service{font-size:11px;color:var(--accent);font-weight:600;margin-bottom:4px;}
+.kanban-card-partner{font-size:11px;color:var(--text-secondary);margin-bottom:4px;}
+.kanban-card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);}
+.kanban-card-moves{display:flex;gap:4px;}
+.kanban-card-moves button{padding:3px 7px;font-size:10px;font-weight:700;border:1.5px solid var(--border);background:var(--bg);border-radius:4px;cursor:pointer;transition:all .1s;font-family:var(--font);}
+.kanban-card-moves button:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+/* WORK DETAIL */
+.work-info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:4px;}
+.work-info-field label{font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.3px;}
+.work-info-field .val{font-size:13px;font-weight:600;color:var(--text-primary);margin-top:4px;}
+.add-doc-row{display:flex;gap:8px;margin-top:10px;}
+.add-doc-row input{flex:1;padding:8px 12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:13px;font-family:var(--font);outline:none;}
+.add-doc-row input:focus{border-color:var(--accent);}
+
+.btn-success{background:var(--green-light);color:var(--green);border:1.5px solid #A5D6A7;}
+.btn-success:hover{background:var(--green);color:#fff;}
+.btn-xs{padding:4px 8px;font-size:11px;}
+.btn-toggle{background:var(--bg);color:var(--text-secondary);border:1.5px solid var(--border);}
+.btn-toggle.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+/* SETTINGS */
+.settings-section{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:20px;box-shadow:var(--shadow-sm);}
+.settings-section-title{font-size:15px;font-weight:700;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.settings-grid .full{grid-column:1/-1;}
+.danger-zone{border-color:#EF9A9A;background:#FFFAFA;}
+.danger-zone .settings-section-title{color:var(--red);}
+
+/* REPORTS */
+.report-tabs{display:flex;gap:0;margin-bottom:22px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+.report-tab{flex:1;padding:12px 8px;text-align:center;cursor:pointer;font-size:12px;font-weight:600;color:var(--text-secondary);border-right:1px solid var(--border);transition:all .15s;user-select:none;}
+.report-tab:last-child{border-right:none;}
+.report-tab:hover{background:var(--bg);color:var(--text-primary);}
+.report-tab.active{background:var(--accent);color:#fff;}
+.report-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px;padding:16px 18px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);}
+.report-export-bar{display:flex;gap:8px;align-items:center;padding:14px 18px;border-top:1px solid var(--border);background:var(--bg);}
+.report-summary-row{font-weight:700;background:#F0F9FF!important;border-top:2px solid var(--accent);}
+.report-summary-row td{color:var(--accent)!important;font-weight:700!important;}
+.stat-mini{display:inline-block;padding:10px 16px;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--radius-sm);text-align:center;min-width:100px;}
+.stat-mini .sm-val{font-size:22px;font-weight:800;color:var(--accent);}
+.stat-mini .sm-label{font-size:10px;color:var(--text-muted);text-transform:uppercase;margin-top:3px;font-weight:600;}
+.fin-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm);}
+.fin-card-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);margin-bottom:14px;}
+.fin-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;}
+.fin-row:last-child{border-bottom:none;font-weight:700;}
+.fin-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+
+/* PRINT */
+@media print{
+  #sidebar,#header,.report-toolbar,.report-export-bar,.report-tabs,.btn,button,select,input,.page-header-actions,.filters-bar,.pagination{display:none!important;}
+  body{overflow:auto;height:auto;}
+  #main-wrapper{margin-left:0;}
+  #content{padding:0;overflow:visible;}
+  .print-header{display:block!important;}
+  .print-footer{display:block!important;}
+  .card,.report-card{box-shadow:none;border:1px solid #ccc;}
+  .data-table tr.row-overdue td,.data-table tr.row-dueSoon td{background:#fff!important;}
+}
+.print-header{display:none;padding:16px 0 12px;border-bottom:2px solid #000;margin-bottom:16px;}
+.print-header h1{font-size:20px;font-weight:800;}
+.print-header p{font-size:12px;color:#555;margin-top:3px;}
+.print-footer{display:none;margin-top:20px;padding-top:10px;border-top:1px solid #ccc;font-size:11px;color:#666;}
+
+/* RESPONSIVE */
+@media(max-width:1200px){.stat-grid{grid-template-columns:repeat(3,1fr);} .dash-charts{grid-template-columns:1fr;}}
+@media(max-width:1100px){.work-info-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:900px){.dash-grid{grid-template-columns:1fr;} .dash-grid-bottom{grid-template-columns:1fr;} .detail-fields{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:768px){
+  #sidebar{transform:translateX(-100%);}
+  #sidebar.open{transform:translateX(0);box-shadow:4px 0 24px rgba(0,0,0,.3);}
+  #main-wrapper{margin-left:0;}
+  #search-results{left:0;}
+  .hamburger{display:block;}
+  .stat-grid{grid-template-columns:repeat(2,1fr);}
+  #content{padding:18px;}
+  .sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:99;display:none;}
+  .sidebar-overlay.visible{display:block;}
+  .form-grid{grid-template-columns:1fr;}
+  .detail-fields{grid-template-columns:1fr 1fr;}
+  .payment-summary{grid-template-columns:1fr;}
+  .perf-grid{grid-template-columns:1fr;}
+  .settings-grid{grid-template-columns:1fr;}
+  .report-tabs{flex-wrap:wrap;}
+  .report-tab{flex:none;min-width:33%;}
+  .fin-grid{grid-template-columns:1fr;}
+}
+@media(max-width:480px){.stat-grid{grid-template-columns:1fr 1fr;} .pipeline-row{overflow-x:auto;} .detail-fields{grid-template-columns:1fr;}}
+
+.page-fade{animation:pageFade .2s ease;}
+@keyframes pageFade{from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none}}
+.table-scroll{overflow-x:auto;}
+</style>
+</head>
+<body>
+
+<!-- ── LOGIN SCREEN ── -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-logo-icon">CA</div>
+      <div class="login-firm-name">CORPTROMING</div>
+      <div class="login-firm-sub">ADVISORS</div>
+      <div class="login-tagline">Proficiency In Compliance</div>
+    </div>
+    <div class="login-divider"></div>
+    <h2>Welcome Back</h2>
+    <div class="login-sub">Sign in to FirmTrack</div>
+    <div class="login-field">
+      <label>Login ID</label>
+      <input type="text" id="login-username" placeholder="Enter your login ID" autocomplete="username">
+    </div>
+    <div class="login-field">
+      <label>Password</label>
+      <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div class="login-err-msg" id="login-err"></div>
+    <button class="login-btn" onclick="doLogin()">Sign In →</button>
+    <div class="login-footer">CORPTROMING ADVISORS · FirmTrack</div>
+    <div class="login-accent-bar"></div>
+  </div>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">
+      <div class="logo-icon">CA</div>
+      <div>
+        <div class="logo-text">CORPTROMING</div>
+        <div class="logo-sub">Advisors · FirmTrack</div>
+      </div>
+    </div>
+  </div>
+  <div class="sidebar-nav">
+    <div class="nav-section-label">Main</div>
+    <div class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')"><span class="nav-icon">📊</span> Dashboard</div>
+    <div class="nav-item" data-page="clients" onclick="navigate('clients')"><span class="nav-icon">👥</span> Clients</div>
+    <div class="nav-item" data-page="work" onclick="navigate('work')"><span class="nav-icon">📋</span> Work Tracker</div>
+    <div class="nav-section-label" style="margin-top:8px">Admin</div>
+    <div class="nav-item" data-page="partners" onclick="navigate('partners')"><span class="nav-icon">🤝</span> Partners</div>
+    <div class="nav-item" data-page="reports" onclick="navigate('reports')"><span class="nav-icon">📈</span> Reports</div>
+    <div class="nav-item" data-page="settings" onclick="navigate('settings')"><span class="nav-icon">⚙️</span> Settings</div>
+  </div>
+  <div class="sidebar-footer">v6.0 · <span style="cursor:pointer;color:#60A5FA" onclick="openGDriveFolder()">☁️ Google Drive</span></div>
+</nav>
+
+<div id="main-wrapper">
+  <header id="header">
+    <button class="hamburger" onclick="toggleSidebar()">☰</button>
+    <div class="header-title"><span id="headerFirmName" style="color:var(--text-muted);font-size:13px;font-weight:500;margin-right:8px"></span><span id="headerTitle">Dashboard</span></div>
+    <div class="header-search">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="globalSearch" placeholder="Search clients, work…" oninput="handleSearch(this.value)" onblur="hideSearchResults()" autocomplete="off">
+    </div>
+    <div class="header-right">
+      <span class="header-date" id="headerDate"></span>
+      <button class="btn btn-secondary btn-sm" onclick="openGDriveFolder()" title="Open Google Drive Folder" style="font-size:12px;gap:4px">☁️ Drive</button>
+      <div style="position:relative">
+        <button class="notif-btn" id="notifBtn" onclick="toggleNotifDropdown()">🔔 <span class="notif-badge" id="notifBadge">0</span></button>
+        <div class="notif-dropdown" id="notifDropdown">
+          <div class="notif-dropdown-header"><span>Urgent Tasks</span><button onclick="closeNotifDropdown()" style="background:none;border:none;cursor:pointer;font-size:14px;color:var(--text-muted)">✕</button></div>
+          <div id="notifDropdownBody"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div id="search-results"></div>
+  <main id="content"></main>
+</div>
+
+<div id="modal-container"></div>
+<div id="toast-container"></div>
+
+
+<script>
+
+// ═══════════════════════════════════════
+// SVG CHART ENGINE
+// ═══════════════════════════════════════
+
+function svgEl(tag, attrs={}, children='') {
+  const a = Object.entries(attrs).map(([k,v])=>`${k}="${v}"`).join(' ');
+  return `<${tag} ${a}>${children}</${tag}>`;
+}
+
+function renderBarChart(data, opts={}) {
+  const {width=480, height=220, barColor='#0B4DA2', label='', showValues=true} = opts;
+  if(!data.length) return '<div class="empty-state">No data for chart</div>';
+  const maxVal = Math.max(...data.map(d=>d.value), 1);
+  const padding = {top:20, right:20, bottom:50, left:50};
+  const chartW = width - padding.left - padding.right;
+  const chartH = height - padding.top - padding.bottom;
+  const barW = Math.min(36, (chartW / data.length) * 0.6);
+  const gap = chartW / data.length;
+
+  // Grid lines
+  let gridLines = '';
+  const gridSteps = 4;
+  for(let i=0; i<=gridSteps; i++) {
+    const y = padding.top + chartH - (i/gridSteps)*chartH;
+    const val = Math.round(maxVal * i/gridSteps);
+    gridLines += svgEl('line', {x1:padding.left, y1:y, x2:width-padding.right, y2:y, stroke:'#E1E8F0', 'stroke-width':1, 'stroke-dasharray': i===0?'':'4,4'});
+    gridLines += svgEl('text', {x:padding.left-8, y:y+4, fill:'#8899A8', 'font-size':'10', 'text-anchor':'end', 'font-family':'DM Sans'}, val);
+  }
+
+  let bars = '';
+  data.forEach((d, i) => {
+    const x = padding.left + i * gap + (gap - barW)/2;
+    const barH = (d.value / maxVal) * chartH;
+    const y = padding.top + chartH - barH;
+    const color = d.color || barColor;
+    bars += svgEl('rect', {class:'chart-bar', x:x, y:y, width:barW, height:Math.max(barH,1), rx:4, fill:color, opacity:'0.9'});
+    if(showValues && d.value > 0) {
+      bars += svgEl('text', {x:x+barW/2, y:y-6, fill:color, 'font-size':'11', 'font-weight':'700', 'text-anchor':'middle', 'font-family':'DM Sans'}, d.value);
+    }
+    // Label
+    bars += svgEl('text', {x:x+barW/2, y:height-padding.bottom+16, fill:'#4A5D73', 'font-size':'10', 'text-anchor':'middle', 'font-family':'DM Sans', 'font-weight':'500'}, d.label.length>8?d.label.slice(0,8)+'…':d.label);
+  });
+
+  return `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">${gridLines}${bars}</svg>`;
+}
+
+function renderDonutChart(data, opts={}) {
+  const {size=180, thickness=28, label=''} = opts;
+  if(!data.length) return '<div class="empty-state">No data</div>';
+  const total = data.reduce((s,d)=>s+d.value,0);
+  if(total===0) return '<div class="empty-state">No data</div>';
+  const cx=size/2, cy=size/2, r=(size-thickness)/2;
+  let startAngle = -90;
+  let paths = '';
+
+  data.forEach(d => {
+    const pct = d.value / total;
+    const angle = pct * 360;
+    const endAngle = startAngle + angle;
+    const startRad = startAngle * Math.PI / 180;
+    const endRad = endAngle * Math.PI / 180;
+    const largeArc = angle > 180 ? 1 : 0;
+    const x1 = cx + r * Math.cos(startRad);
+    const y1 = cy + r * Math.sin(startRad);
+    const x2 = cx + r * Math.cos(endRad);
+    const y2 = cy + r * Math.sin(endRad);
+    if(angle > 0.5) {
+      paths += svgEl('path', {
+        d:`M${x1},${y1} A${r},${r} 0 ${largeArc},1 ${x2},${y2}`,
+        fill:'none', stroke:d.color, 'stroke-width':thickness, 'stroke-linecap':'round', opacity:'0.9'
+      });
+    }
+    startAngle = endAngle;
+  });
+
+  // Center text
+  paths += svgEl('text', {x:cx, y:cy-4, fill:'#0D1B2A', 'font-size':'24', 'font-weight':'800', 'text-anchor':'middle', 'font-family':'DM Sans'}, total);
+  paths += svgEl('text', {x:cx, y:cy+14, fill:'#8899A8', 'font-size':'10', 'font-weight':'600', 'text-anchor':'middle', 'font-family':'DM Sans'}, label);
+
+  return `<svg viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg">${paths}</svg>`;
+}
+
+function renderMiniSparkline(values, opts={}) {
+  const {width=120, height=36, color='#0B4DA2'} = opts;
+  if(!values.length) return '';
+  const max = Math.max(...values, 1);
+  const min = Math.min(...values, 0);
+  const range = max - min || 1;
+  const points = values.map((v, i) => {
+    const x = (i / (values.length - 1)) * width;
+    const y = height - ((v - min) / range) * (height - 4) - 2;
+    return `${x},${y}`;
+  }).join(' ');
+  const areaPoints = points + ` ${width},${height} 0,${height}`;
+  return `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="${areaPoints}" fill="${color}" fill-opacity="0.08"/>
+    <polyline points="${points}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+}
+
+// ═══════════════════════════════════════
+// DASHBOARD (v6 with Charts)
+// ═══════════════════════════════════════
+
+function renderDashboard() {
+  const clients=getData('clients')||[], works=getData('works')||[], partners=getData('partners')||[];
+  const activeClients=clients.filter(c=>c.status==='Active').length;
+  const inProgress=works.filter(w=>['In Progress','Work Assigned','Under Review'].includes(w.stage)).length;
+  const overdueWorks=works.filter(w=>isActive(w)&&isOverdue(w.deadline));
+  const dueTodayWorks=works.filter(w=>isActive(w)&&isDueToday(w.deadline));
+  const dueWeekWorks=works.filter(w=>isActive(w)&&isDueThisWeek(w.deadline));
+  const completedWorks=works.filter(w=>['Completed','Invoice Sent'].includes(w.stage));
+  const totalBalance=works.reduce((s,w)=>s+(parseFloat(w.balanceDue)||0),0);
+  const totalFees=works.reduce((s,w)=>s+(parseFloat(w.feesAgreed)||0),0);
+  const totalCollected=works.reduce((s,w)=>s+(parseFloat(w.advancePaid)||0),0);
+  document.getElementById('notifBadge').textContent=overdueWorks.length;
+
+  // Chart Data: Work by Service Type
+  const svcCounts={};
+  SERVICE_TYPES.forEach(s=>{svcCounts[s]=works.filter(w=>w.serviceType===s).length;});
+  const svcColors=['#0B4DA2','#D32F2F','#2E7D32','#ED6C02','#7B1FA2','#1565C0','#4A5D73'];
+  const svcChartData=SERVICE_TYPES.map((s,i)=>({label:s,value:svcCounts[s],color:svcColors[i%svcColors.length]})).filter(d=>d.value>0);
+
+  // Chart Data: Stage Distribution (donut)
+  const stageColors={'Client Onboarded':'#0369A1','Work Assigned':'#7B1FA2','In Progress':'#ED6C02','Under Review':'#D4A017','Completed':'#2E7D32','Invoice Sent':'#4A5D73'};
+  const stageChartData=STAGES.map(s=>({label:s,value:works.filter(w=>w.stage===s).length,color:stageColors[s]})).filter(d=>d.value>0);
+
+  // Chart Data: Partner workload bar
+  const partnerChartData=partners.map(p=>{
+    const pw=works.filter(w=>w.assignedPartner===p.id&&isActive(w));
+    return {label:p.name.split(' ')[0], value:pw.length, color:'#0B4DA2'};
+  });
+
+  // Chart Data: Financial (fees vs collected)
+  const finChartData=[
+    {label:'Fees', value:Math.round(totalFees/1000), color:'#0B4DA2'},
+    {label:'Collected', value:Math.round(totalCollected/1000), color:'#2E7D32'},
+    {label:'Pending', value:Math.round(totalBalance/1000), color:'#D32F2F'}
+  ];
+
+  document.getElementById('content').innerHTML=`
+    <div class="page-header"><div><h2>Dashboard</h2><div class="subtitle">Overview of your firm's current activity</div></div></div>
+    <div class="stat-grid">
+      <div class="stat-card blue"><span class="stat-icon">👥</span><div class="stat-value">${activeClients}</div><div class="stat-label">Active Clients</div></div>
+      <div class="stat-card accent"><span class="stat-icon">📋</span><div class="stat-value">${inProgress}</div><div class="stat-label">Work In Progress</div></div>
+      <div class="stat-card red"><span class="stat-icon">⚠️</span><div class="stat-value">${overdueWorks.length}</div><div class="stat-label">Overdue Tasks</div></div>
+      <div class="stat-card yellow"><span class="stat-icon">📅</span><div class="stat-value">${dueTodayWorks.length}</div><div class="stat-label">Due Today</div></div>
+      <div class="stat-card purple"><span class="stat-icon">📆</span><div class="stat-value">${dueWeekWorks.length}</div><div class="stat-label">Due This Week</div></div>
+      <div class="stat-card green"><span class="stat-icon">💰</span><div class="stat-value" style="font-size:20px;">${formatCurrency(totalBalance)}</div><div class="stat-label">Balance Pending</div></div>
+    </div>
+
+    <div class="dash-charts">
+      <div class="card">
+        <div class="card-header"><h3>📊 Work by Service Type</h3><span class="card-meta">${works.length} total</span></div>
+        <div class="chart-container">${renderBarChart(svcChartData, {width:480, height:200, showValues:true})}</div>
+        <div class="chart-legend">${svcChartData.map(d=>`<span class="chart-legend-item"><span class="chart-legend-dot" style="background:${d.color}"></span>${d.label} (${d.value})</span>`).join('')}</div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>🎯 Stage Distribution</h3><span class="card-meta">Current pipeline</span></div>
+        <div class="chart-container" style="display:flex;align-items:center;justify-content:center;gap:24px;padding:24px">
+          <div>${renderDonutChart(stageChartData, {size:160, thickness:24, label:'Total Works'})}</div>
+          <div style="display:flex;flex-direction:column;gap:8px">${stageChartData.map(d=>`<div class="chart-legend-item"><span class="chart-legend-dot" style="background:${d.color}"></span>${d.label} <strong style="margin-left:auto">${d.value}</strong></div>`).join('')}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-charts">
+      <div class="card">
+        <div class="card-header"><h3>👤 Partner Active Workload</h3><span class="card-meta">Currently active</span></div>
+        <div class="chart-container">${renderBarChart(partnerChartData, {width:480, height:180, barColor:'#7B1FA2', showValues:true})}</div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>💰 Financial Overview (₹ thousands)</h3><span class="card-meta">All time</span></div>
+        <div class="chart-container">${renderBarChart(finChartData, {width:480, height:180, showValues:true})}</div>
+        <div class="chart-legend">
+          <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#0B4DA2"></span>Total Fees</span>
+          <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#2E7D32"></span>Collected</span>
+          <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#D32F2F"></span>Pending</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <div class="card-header"><h3>📊 Pipeline Overview</h3><span class="card-meta">${works.length} total works</span></div>
+      <div class="card-body">${renderPipeline(works)}</div>
+    </div>
+    <div class="dash-grid">
+      <div class="card"><div class="card-header"><h3>🚨 Alerts</h3><span class="card-meta">Action required</span></div><div class="card-body">${renderAlerts(works,clients,partners)}</div></div>
+      <div class="card"><div class="card-header"><h3>👤 Partner Workload</h3><span class="card-meta">This month</span></div><div class="card-body">${renderPartnerWorkload(works,partners)}</div></div>
+    </div>
+    <div class="card" style="margin-top:20px"><div class="card-header"><h3>🕑 Recent Activity</h3><span class="card-meta">Last 10 stage changes</span></div><div class="card-body">${renderRecentActivity(works,clients,partners)}</div></div>`;
+}
+// ═══════════════════════════════════════
+// DATA LAYER
+// ═══════════════════════════════════════
+
+function generateId() { return Date.now().toString(36) + Math.random().toString(36).substr(2,9); }
+
+function saveData(key, data) {
+  try { localStorage.setItem('firmtrack_'+key, JSON.stringify(data)); return true; }
+  catch(e) { console.error('saveData error:',e); return false; }
+}
+
+function getData(key) {
+  try { const r = localStorage.getItem('firmtrack_'+key); return r ? JSON.parse(r) : null; }
+  catch(e) { console.error('getData error:',e); return null; }
+}
+
+function calculateBalance(feesAgreed, advancePaid) {
+  return Math.max(0, (parseFloat(feesAgreed)||0) - (parseFloat(advancePaid)||0));
+}
+
+// ═══════════════════════════════════════
+// DATE UTILITIES
+// ═══════════════════════════════════════
+
+function formatDate(d) {
+  if (!d) return '—';
+  const dt = new Date(d);
+  if (isNaN(dt)) return d;
+  return String(dt.getDate()).padStart(2,'0')+'/'+String(dt.getMonth()+1).padStart(2,'0')+'/'+dt.getFullYear();
+}
+function todayISO() { return new Date().toISOString().split('T')[0]; }
+function addDays(d,n) { const dt=new Date(d); dt.setDate(dt.getDate()+n); return dt.toISOString().split('T')[0]; }
+function isOverdue(dl) { return dl && dl < todayISO(); }
+function isDueToday(dl) { return dl === todayISO(); }
+function isDueThisWeek(dl) { const t=todayISO(); return dl >= t && dl <= addDays(t,7); }
+function isDueIn3Days(dl) { const t=todayISO(); return dl >= t && dl <= addDays(t,3); }
+function timeAgo(ts) {
+  const m=Math.floor((Date.now()-ts)/60000);
+  if(m<1) return 'just now'; if(m<60) return m+'m ago';
+  const h=Math.floor(m/60); if(h<24) return h+'h ago';
+  return Math.floor(h/24)+'d ago';
+}
+function formatCurrency(n) { return '₹'+(parseFloat(n)||0).toLocaleString('en-IN'); }
+function formatDateTime(ts){if(!ts)return'—';const d=new Date(ts);return formatDate(d.toISOString().split('T')[0])+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+function isActive(w){return!['Completed','Invoice Sent'].includes(w.stage);}
+
+// ═══════════════════════════════════════
+// STAGE / PILL HELPERS
+// ═══════════════════════════════════════
+
+const STAGES=['Client Onboarded','Work Assigned','In Progress','Under Review','Completed','Invoice Sent'];
+const SERVICE_TYPES=['GST Return','ITR','Audit','ROC','TDS','Balance Sheet','Other'];
+const STAGE_CLASS = {
+  'Client Onboarded':'onboarded','Work Assigned':'assigned',
+  'In Progress':'inprogress','Under Review':'review',
+  'Completed':'completed','Invoice Sent':'invoiced'
+};
+function stagePill(s) { return `<span class="stage-pill ${STAGE_CLASS[s]||''}">${s}</span>`; }
+function statusPill(s) { return `<span class="status-pill ${s.toLowerCase()}">${s}</span>`; }
+function priorityPill(p) { return `<span class="priority-pill ${p}">${p}</span>`; }
+
+// ═══════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════
+
+function showToast(msg, type='success') {
+  const t = document.createElement('div');
+  t.className = 'toast '+type;
+  t.innerHTML = (type==='success'?'✅':'❌')+' '+msg;
+  document.getElementById('toast-container').appendChild(t);
+  setTimeout(()=>{ t.style.opacity='0'; t.style.transform='translateY(10px)'; t.style.transition='all 0.3s'; setTimeout(()=>t.remove(),300); }, 2800);
+}
+
+// ═══════════════════════════════════════
+// MODAL ENGINE
+// ═══════════════════════════════════════
+
+function openModal(html) {
+  const c = document.getElementById('modal-container');
+  c.innerHTML = html;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-container').innerHTML = '';
+  document.body.style.overflow = '';
+}
+
+// Click outside to close
+document.getElementById('modal-container').addEventListener('click', function(e) {
+  if(e.target === this.querySelector('.modal-backdrop')) closeModal();
+});
+
+// ═══════════════════════════════════════
+// VALIDATION
+// ═══════════════════════════════════════
+
+const VALIDATORS = {
+  pan: v => /^[A-Z]{5}[0-9]{4}[A-Z]$/.test(v.toUpperCase()),
+  gst: v => v.length === 15,
+  aadhar: v => /^\d{12}$/.test(v.replace(/\s/g,'')),
+  mobile: v => /^\d{10}$/.test(v),
+  email: v => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+};
+
+function maskAadhar(v) {
+  const d = v.replace(/\D/g,'');
+  if(d.length<4) return d;
+  return 'XXXX-XXXX-'+d.slice(-4);
+}
+
+function showFieldError(id, msg) {
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.classList.add('error');
+  const err = document.getElementById(id+'-err');
+  if(err){ err.textContent=msg; err.classList.add('visible'); }
+}
+function clearFieldError(id) {
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.classList.remove('error');
+  const err = document.getElementById(id+'-err');
+  if(err){ err.classList.remove('visible'); }
+}
+function clearAllErrors(ids) { ids.forEach(clearFieldError); }
+
+// ═══════════════════════════════════════
+// SEED DATA
+// ═══════════════════════════════════════
+
+function seedSampleData() {
+  if(getData('seeded')) return;
+  const partners = [
+    {id:'p1',name:'Dhrumil Patel',mobile:'9876543210',email:'dhrumil@corptroming.com',role:'Managing Partner',createdAt:Date.now()-86400000*365},
+    {id:'p2',name:'Priyesh Suthar',mobile:'9876543211',email:'priyesh@corptroming.com',role:'Partner',createdAt:Date.now()-86400000*300},
+    {id:'p3',name:'Nikunj Mistry',mobile:'9876543212',email:'nikunj@corptroming.com',role:'Partner',createdAt:Date.now()-86400000*180},
+    {id:'p4',name:'Sudesh Joshi',mobile:'9876543213',email:'sudesh@corptroming.com',role:'Partner',createdAt:Date.now()-86400000*120},
+  ];
+  saveData('partners',partners);
+  const now=Date.now(), t=todayISO();
+  const clients=[
+    {id:'c1',name:'Mahindra Textiles Pvt Ltd',mobile:'9823456789',email:'accounts@mahindratex.com',address:'Bhiwandi, Maharashtra',pan:'AAACM1234F',gst:'27AAACM1234F1Z5',aadhar:'',businessType:'Pvt Ltd',onboardedDate:'2023-04-01',assignedPartner:'p1',status:'Active',createdAt:now-86400000*400},
+    {id:'c2',name:'Suresh Kumar & Sons',mobile:'9712345678',email:'sureshkumar@gmail.com',address:'Pune, Maharashtra',pan:'AAGCS5678G',gst:'27AAGCS5678G1ZK',aadhar:'',businessType:'Partnership',onboardedDate:'2023-06-15',assignedPartner:'p2',status:'Active',createdAt:now-86400000*310},
+    {id:'c3',name:'Kavita Patel Enterprises',mobile:'9611223344',email:'kavita@kpe.co.in',address:'Mumbai, Maharashtra',pan:'AFDPK2345H',gst:'',aadhar:'XXXX-XXXX-5678',businessType:'Proprietor',onboardedDate:'2024-01-10',assignedPartner:'p1',status:'Active',createdAt:now-86400000*130},
+    {id:'c4',name:'Sunrise LLP',mobile:'9500998877',email:'finance@sunrisellp.in',address:'Nagpur, Maharashtra',pan:'AADFS9012K',gst:'27AADFS9012K1Z2',aadhar:'',businessType:'LLP',onboardedDate:'2022-11-01',assignedPartner:'p3',status:'Active',createdAt:now-86400000*550},
+    {id:'c5',name:'Green Valley Trust',mobile:'9988776655',email:'trust@greenvalley.org',address:'Nashik, Maharashtra',pan:'AABCG3456L',gst:'',aadhar:'',businessType:'Trust',onboardedDate:'2023-09-20',assignedPartner:'p2',status:'Inactive',createdAt:now-86400000*240},
+  ];
+  saveData('clients',clients);
+  const works=[
+    {id:'w1',clientId:'c1',serviceType:'GST Return',assignedPartner:'p1',stage:'In Progress',stageHistory:[{stage:'Client Onboarded',changedAt:now-86400000*30,note:'New FY setup'},{stage:'Work Assigned',changedAt:now-86400000*28,note:''},{stage:'In Progress',changedAt:now-86400000*5,note:'Data received'}],startDate:addDays(t,-28),deadline:addDays(t,-2),feesAgreed:18000,advancePaid:9000,balanceDue:9000,priority:'High',notes:'Q4 GSTR-9 filing',createdAt:now-86400000*30},
+    {id:'w2',clientId:'c2',serviceType:'ITR',assignedPartner:'p2',stage:'Under Review',stageHistory:[{stage:'Client Onboarded',changedAt:now-86400000*20,note:''},{stage:'Work Assigned',changedAt:now-86400000*18,note:''},{stage:'In Progress',changedAt:now-86400000*10,note:''},{stage:'Under Review',changedAt:now-86400000*2,note:'Partner review in progress'}],startDate:addDays(t,-20),deadline:addDays(t,1),feesAgreed:12000,advancePaid:6000,balanceDue:6000,priority:'High',notes:'AY 2024-25',createdAt:now-86400000*20},
+    {id:'w3',clientId:'c3',serviceType:'Balance Sheet',assignedPartner:'p1',stage:'Work Assigned',stageHistory:[{stage:'Client Onboarded',changedAt:now-86400000*10,note:''},{stage:'Work Assigned',changedAt:now-86400000*7,note:'Docs partially received'}],startDate:addDays(t,-7),deadline:addDays(t,5),feesAgreed:25000,advancePaid:0,balanceDue:25000,priority:'Medium',notes:'FY 2023-24 finalisation',createdAt:now-86400000*10},
+    {id:'w4',clientId:'c4',serviceType:'ROC',assignedPartner:'p3',stage:'Completed',stageHistory:[{stage:'Client Onboarded',changedAt:now-86400000*45,note:''},{stage:'Work Assigned',changedAt:now-86400000*43,note:''},{stage:'In Progress',changedAt:now-86400000*35,note:''},{stage:'Under Review',changedAt:now-86400000*20,note:''},{stage:'Completed',changedAt:now-86400000*3,note:'MCA filing done'}],startDate:addDays(t,-45),deadline:addDays(t,-3),feesAgreed:35000,advancePaid:35000,balanceDue:0,priority:'Low',notes:'Annual return LLP Form 11',createdAt:now-86400000*45},
+    {id:'w5',clientId:'c5',serviceType:'TDS',assignedPartner:'p2',stage:'Invoice Sent',stageHistory:[{stage:'Client Onboarded',changedAt:now-86400000*60,note:''},{stage:'Work Assigned',changedAt:now-86400000*58,note:''},{stage:'In Progress',changedAt:now-86400000*50,note:''},{stage:'Under Review',changedAt:now-86400000*40,note:''},{stage:'Completed',changedAt:now-86400000*30,note:''},{stage:'Invoice Sent',changedAt:now-86400000*1,note:'Invoice #2024-031 sent'}],startDate:addDays(t,-60),deadline:addDays(t,-30),feesAgreed:8000,advancePaid:8000,balanceDue:0,priority:'Low',notes:'Q3 TDS return',createdAt:now-86400000*60},
+    {id:'w6',clientId:'c1',serviceType:'Audit',assignedPartner:'p1',stage:'Client Onboarded',stageHistory:[{stage:'Client Onboarded',changedAt:now-86400000*2,note:'Statutory audit engagement confirmed'}],startDate:addDays(t,-2),deadline:addDays(t,14),feesAgreed:75000,advancePaid:25000,balanceDue:50000,priority:'High',notes:'Statutory audit FY 2023-24',createdAt:now-86400000*2},
+    {id:'w7',clientId:'c2',serviceType:'GST Return',assignedPartner:'p2',stage:'In Progress',stageHistory:[{stage:'Client Onboarded',changedAt:now-86400000*8,note:''},{stage:'Work Assigned',changedAt:now-86400000*7,note:''},{stage:'In Progress',changedAt:now-86400000*3,note:''}],startDate:addDays(t,-8),deadline:addDays(t,-1),feesAgreed:15000,advancePaid:7500,balanceDue:7500,priority:'High',notes:'Monthly GSTR-3B',createdAt:now-86400000*8},
+  ];
+  works.forEach(w=>{ w.balanceDue=calculateBalance(w.feesAgreed,w.advancePaid); });
+  saveData('works',works);
+  const documents=[
+    {id:'d1',clientId:'c1',workId:'w1',received:['GSTIN Certificate','Bank Statement Jun','Purchase Register'],pending:['Sale Register','E-way Bills Summary'],updatedAt:now-86400000*5},
+    {id:'d2',clientId:'c2',workId:'w2',received:['Form 16','Bank Statement','Capital Gains Statement'],pending:[],updatedAt:now-86400000*2},
+    {id:'d3',clientId:'c3',workId:'w3',received:['Trial Balance','Bank Statement'],pending:['Stock Statement','Fixed Asset Register','Loan Documents'],updatedAt:now-86400000*7},
+  ];
+  saveData('documents',documents);
+  saveData('seeded',true);
+}
+
+// ═══════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════
+
+const PAGE_TITLES = {dashboard:'Dashboard',clients:'Clients',work:'Work Tracker',partners:'Partners',reports:'Reports',settings:'Settings'};
+let currentPage = 'dashboard';
+
+function navigate(page, params) {
+  currentPage = page;
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.page===page));
+  document.getElementById('headerTitle').textContent = PAGE_TITLES[page]||page;
+  const content = document.getElementById('content');
+  content.innerHTML = '';
+  content.classList.remove('page-fade');
+  void content.offsetWidth;
+  content.classList.add('page-fade');
+  switch(page) {
+    case 'dashboard': renderDashboard(); break;
+    case 'clients':   renderClientsPage(params); break;
+    case 'work':      renderWorkPage(params); break;
+    case 'partners':  renderPartnersPage(params); break;
+    case 'reports':   renderReportsPage(params); break;
+    case 'settings':  renderSettingsPage(); break;
+    default: renderDashboard();
+  }
+}
+
+function renderPlaceholder(icon,title,desc) {
+  document.getElementById('content').innerHTML=`<div class="placeholder-page"><div class="ph-icon">${icon}</div><h3>${title}</h3><p>${desc}</p><div class="coming-badge">Coming in next parts</div></div>`;
+}
+
+// ═══════════════════════════════════════
+// DASHBOARD (unchanged from Part 1)
+// ═══════════════════════════════════════
+
+// OLD renderDashboard removed — replaced by v6 chart version
+function renderPipeline(works) {
+  const stages=['Client Onboarded','Work Assigned','In Progress','Under Review','Completed','Invoice Sent'];
+  const short={'Client Onboarded':'Onboarded','Work Assigned':'Assigned','In Progress':'In Progress','Under Review':'Review','Completed':'Completed','Invoice Sent':'Invoiced'};
+  return `<div class="pipeline-row">${stages.map((s,i)=>`<div class="pipeline-stage"><div class="pipeline-count">${works.filter(w=>w.stage===s).length}</div><div class="pipeline-label">${short[s]}</div>${i<stages.length-1?'<div class="pipeline-arrow">›</div>':''}</div>`).join('')}</div>`;
+}
+
+function renderAlerts(works,clients,partners) {
+  const cm=Object.fromEntries(clients.map(c=>[c.id,c])), pm=Object.fromEntries(partners.map(p=>[p.id,p]));
+  const active=works.filter(w=>isActive(w));
+  const overdue=active.filter(w=>isOverdue(w.deadline)), soon=active.filter(w=>!isOverdue(w.deadline)&&isDueIn3Days(w.deadline));
+  const todayDone=works.filter(w=>{ const l=w.stageHistory[w.stageHistory.length-1]; return w.stage==='Completed'&&l&&(Date.now()-l.changedAt<86400000); });
+  let h='';
+  [...overdue].forEach(w=>{ const c=cm[w.clientId]||{},p=pm[w.assignedPartner]||{}; h+=`<div class="alert-item"><div class="alert-dot red"></div><div class="alert-content"><div class="alert-title">${c.name||'—'} · ${w.serviceType}</div><div class="alert-meta">${p.name||'—'}</div></div><div class="alert-deadline red">Overdue ${formatDate(w.deadline)}</div></div>`; });
+  [...soon].forEach(w=>{ const c=cm[w.clientId]||{},p=pm[w.assignedPartner]||{}; h+=`<div class="alert-item"><div class="alert-dot yellow"></div><div class="alert-content"><div class="alert-title">${c.name||'—'} · ${w.serviceType}</div><div class="alert-meta">${p.name||'—'}</div></div><div class="alert-deadline yellow">Due ${formatDate(w.deadline)}</div></div>`; });
+  [...todayDone].forEach(w=>{ const c=cm[w.clientId]||{},p=pm[w.assignedPartner]||{}; h+=`<div class="alert-item"><div class="alert-dot green"></div><div class="alert-content"><div class="alert-title">${c.name||'—'} · ${w.serviceType}</div><div class="alert-meta">${p.name||'—'}</div></div><div class="alert-deadline green">✓ Done today</div></div>`; });
+  return h||'<div class="empty-state">🎉 No alerts — everything is on track!</div>';
+}
+
+function renderPartnerWorkload(works,partners) {
+  if(!partners.length) return '<div class="empty-state">No partners found</div>';
+  const ms=new Date(); ms.setDate(1); ms.setHours(0,0,0,0);
+  const rows=partners.map(p=>{
+    const pw=works.filter(w=>w.assignedPartner===p.id);
+    const inp=pw.filter(w=>['In Progress','Under Review','Work Assigned'].includes(w.stage)).length;
+    const ov=pw.filter(w=>isOverdue(w.deadline)&&!['Completed','Invoice Sent'].includes(w.stage)).length;
+    const dn=pw.filter(w=>{ if(!['Completed','Invoice Sent'].includes(w.stage)) return false; const l=w.stageHistory[w.stageHistory.length-1]; return l&&l.changedAt>=ms.getTime(); }).length;
+    return {name:p.name,total:pw.length,inp,ov,dn};
+  });
+  return `<table class="data-table"><thead><tr><th>Partner</th><th style="text-align:right">Total</th><th style="text-align:right">In Progress</th><th style="text-align:right">Overdue</th><th style="text-align:right">Done/Mo</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="td-partner">${r.name}</td><td class="td-num">${r.total}</td><td class="td-num">${r.inp}</td><td class="td-num ${r.ov>0?'td-overdue':''}">${r.ov}</td><td class="td-num" style="color:var(--green)">${r.dn}</td></tr>`).join('')}</tbody></table>`;
+}
+
+function renderRecentActivity(works,clients,partners) {
+  const cm=Object.fromEntries(clients.map(c=>[c.id,c])), pm=Object.fromEntries(partners.map(p=>[p.id,p]));
+  const events=[];
+  works.forEach(w=>{ const c=cm[w.clientId]||{},p=pm[w.assignedPartner]||{}; w.stageHistory.forEach(sh=>events.push({client:c.name||'—',service:w.serviceType,stage:sh.stage,partner:p.name||'—',ts:sh.changedAt,note:sh.note})); });
+  events.sort((a,b)=>b.ts-a.ts);
+  if(!events.length) return '<div class="empty-state">No activity yet</div>';
+  return events.slice(0,10).map(e=>`<div class="activity-item"><div class="activity-icon">↗</div><div class="activity-body"><div class="activity-title"><strong>${e.client}</strong> · ${e.service} &nbsp;${stagePill(e.stage)}</div><div class="activity-meta">${e.partner}${e.note?' · '+e.note:''}</div></div><div class="activity-time">${timeAgo(e.ts)}</div></div>`).join('');
+}
+
+// ═══════════════════════════════════════
+// ── CLIENTS PAGE ──
+// ═══════════════════════════════════════
+
+let clientState = { search:'', filterType:'', filterPartner:'', filterStatus:'', sortCol:'name', sortDir:'asc', page:1, perPage:20 };
+
+function renderClientsPage(params) {
+  if(params && params.view) { renderClientDetail(params.view); return; }
+  clientState.page = 1;
+  _drawClientsList();
+}
+
+function _drawClientsList() {
+  const clients  = getData('clients')  || [];
+  const works    = getData('works')    || [];
+  const partners = getData('partners') || [];
+  const pm = Object.fromEntries(partners.map(p=>[p.id,p]));
+
+  // Filter
+  let filtered = clients.filter(c => {
+    const q = clientState.search.toLowerCase();
+    const matchSearch = !q || c.name.toLowerCase().includes(q) || (c.pan&&c.pan.toLowerCase().includes(q)) || (c.gst&&c.gst.toLowerCase().includes(q)) || (c.mobile&&c.mobile.includes(q));
+    const matchType = !clientState.filterType || c.businessType === clientState.filterType;
+    const matchPartner = !clientState.filterPartner || c.assignedPartner === clientState.filterPartner;
+    const matchStatus = !clientState.filterStatus || c.status === clientState.filterStatus;
+    return matchSearch && matchType && matchPartner && matchStatus;
+  });
+
+  // Sort
+  filtered.sort((a,b) => {
+    let va='', vb='';
+    if(clientState.sortCol==='name') { va=a.name; vb=b.name; }
+    else if(clientState.sortCol==='businessType') { va=a.businessType; vb=b.businessType; }
+    else if(clientState.sortCol==='partner') { va=(pm[a.assignedPartner]||{}).name||''; vb=(pm[b.assignedPartner]||{}).name||''; }
+    else if(clientState.sortCol==='status') { va=a.status; vb=b.status; }
+    else if(clientState.sortCol==='works') {
+      va=works.filter(w=>w.clientId===a.id&&!['Completed','Invoice Sent'].includes(w.stage)).length;
+      vb=works.filter(w=>w.clientId===b.id&&!['Completed','Invoice Sent'].includes(w.stage)).length;
+      return clientState.sortDir==='asc' ? va-vb : vb-va;
+    }
+    const cmp = String(va).localeCompare(String(vb));
+    return clientState.sortDir==='asc' ? cmp : -cmp;
+  });
+
+  const total = filtered.length;
+  const totalPages = Math.max(1, Math.ceil(total/clientState.perPage));
+  if(clientState.page > totalPages) clientState.page = totalPages;
+  const start = (clientState.page-1)*clientState.perPage;
+  const pageItems = filtered.slice(start, start+clientState.perPage);
+
+  function thSort(col, label) {
+    const cls = clientState.sortCol===col ? 'sortable sort-'+clientState.sortDir : 'sortable';
+    return `<th class="${cls}" onclick="clientSort('${col}')">${label}<span class="sort-icon"></span></th>`;
+  }
+
+  const partnerOptions = partners.map(p=>`<option value="${p.id}" ${clientState.filterPartner===p.id?'selected':''}>${p.name}</option>`).join('');
+
+  const rows = pageItems.map(c => {
+    const partner = pm[c.assignedPartner] || {};
+    const activeWorks = works.filter(w=>w.clientId===c.id&&!['Completed','Invoice Sent'].includes(w.stage)).length;
+    return `<tr>
+      <td><strong style="cursor:pointer;color:var(--accent)" onclick="viewClient('${c.id}')">${c.name}</strong></td>
+      <td><span class="btype-pill">${c.businessType||'—'}</span></td>
+      <td>${c.mobile||'—'}</td>
+      <td style="font-family:monospace;font-size:12px">${c.pan||'—'}</td>
+      <td style="font-family:monospace;font-size:12px">${c.gst||'—'}</td>
+      <td>${partner.name||'—'}</td>
+      <td class="td-num">${activeWorks}</td>
+      <td>${statusPill(c.status)}</td>
+      <td class="td-actions">
+        <button class="btn btn-secondary btn-sm" onclick="viewClient('${c.id}')">View</button>
+        <button class="btn btn-secondary btn-sm" onclick="editClient('${c.id}')">Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteClient('${c.id}')">Delete</button>
+      </td>
+    </tr>`;
+  }).join('');
+
+  const emptyRow = `<tr><td colspan="9"><div class="empty-state"><div class="es-icon">👥</div>No clients found matching your filters</div></td></tr>`;
+
+  // Pagination buttons
+  let pageBtns = `<span class="page-info">Showing ${total?start+1:0}–${Math.min(start+clientState.perPage,total)} of ${total}</span>`;
+  pageBtns += `<button onclick="clientPage(${clientState.page-1})" ${clientState.page<=1?'disabled':''}>‹ Prev</button>`;
+  const range = paginationRange(clientState.page, totalPages);
+  range.forEach(p => {
+    if(p==='...') pageBtns+=`<button disabled>…</button>`;
+    else pageBtns+=`<button class="${p===clientState.page?'active':''}" onclick="clientPage(${p})">${p}</button>`;
+  });
+  pageBtns += `<button onclick="clientPage(${clientState.page+1})" ${clientState.page>=totalPages?'disabled':''}>Next ›</button>`;
+
+  document.getElementById('content').innerHTML = `
+    <div class="page-header">
+      <div><h2>Clients</h2><div class="subtitle">${clients.length} total · ${clients.filter(c=>c.status==='Active').length} active</div></div>
+      <div class="page-header-actions">
+        <button class="btn btn-primary" onclick="addClient()">+ Add New Client</button>
+      </div>
+    </div>
+    <div class="filters-bar">
+      <input class="filter-input search-wide" placeholder="🔍 Search name, PAN, GST, mobile…" value="${clientState.search}" oninput="clientFilter('search',this.value)">
+      <select class="filter-input" onchange="clientFilter('filterType',this.value)">
+        <option value="">All Types</option>
+        <option value="Proprietor" ${clientState.filterType==='Proprietor'?'selected':''}>Proprietor</option>
+        <option value="Partnership" ${clientState.filterType==='Partnership'?'selected':''}>Partnership</option>
+        <option value="Pvt Ltd" ${clientState.filterType==='Pvt Ltd'?'selected':''}>Pvt Ltd</option>
+        <option value="LLP" ${clientState.filterType==='LLP'?'selected':''}>LLP</option>
+        <option value="Trust" ${clientState.filterType==='Trust'?'selected':''}>Trust</option>
+      </select>
+      <select class="filter-input" onchange="clientFilter('filterPartner',this.value)">
+        <option value="">All Partners</option>${partnerOptions}
+      </select>
+      <select class="filter-input" onchange="clientFilter('filterStatus',this.value)">
+        <option value="">All Status</option>
+        <option value="Active" ${clientState.filterStatus==='Active'?'selected':''}>Active</option>
+        <option value="Inactive" ${clientState.filterStatus==='Inactive'?'selected':''}>Inactive</option>
+      </select>
+    </div>
+    <div class="card">
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr>
+            ${thSort('name','Client Name')}
+            ${thSort('businessType','Type')}
+            <th>Mobile</th><th>PAN</th><th>GST</th>
+            ${thSort('partner','Partner')}
+            ${thSort('works','Active Works')}
+            ${thSort('status','Status')}
+            <th style="text-align:right">Actions</th>
+          </tr></thead>
+          <tbody>${rows||emptyRow}</tbody>
+        </table>
+      </div>
+      <div class="pagination">${pageBtns}</div>
+    </div>`;
+}
+
+function paginationRange(current, total) {
+  if(total<=7) return Array.from({length:total},(_,i)=>i+1);
+  if(current<=4) return [1,2,3,4,5,'...',total];
+  if(current>=total-3) return [1,'...',total-4,total-3,total-2,total-1,total];
+  return [1,'...',current-1,current,current+1,'...',total];
+}
+
+function clientFilter(key, val) {
+  clientState[key] = val;
+  clientState.page = 1;
+  _drawClientsList();
+}
+
+function clientSort(col) {
+  if(clientState.sortCol===col) clientState.sortDir = clientState.sortDir==='asc'?'desc':'asc';
+  else { clientState.sortCol=col; clientState.sortDir='asc'; }
+  _drawClientsList();
+}
+
+function clientPage(p) {
+  clientState.page = p;
+  _drawClientsList();
+}
+
+// ── VIEW CLIENT ──
+function viewClient(id) {
+  navigate('clients', {view: id});
+}
+
+function renderClientDetail(id) {
+  const clients  = getData('clients')  || [];
+  const works    = getData('works')    || [];
+  const partners = getData('partners') || [];
+  const documents= getData('documents')|| [];
+  const c = clients.find(x=>x.id===id);
+  if(!c) { _drawClientsList(); return; }
+  const pm = Object.fromEntries(partners.map(p=>[p.id,p]));
+  const partner = pm[c.assignedPartner] || {};
+  const clientWorks = works.filter(w=>w.clientId===id);
+  const clientDocs  = documents.filter(d=>d.clientId===id);
+  const docByWork   = Object.fromEntries(clientDocs.map(d=>[d.workId,d]));
+
+  // Payment summary
+  const totalFees    = clientWorks.reduce((s,w)=>s+(parseFloat(w.feesAgreed)||0),0);
+  const totalPaid    = clientWorks.reduce((s,w)=>s+(parseFloat(w.advancePaid)||0),0);
+  const totalBalance = clientWorks.reduce((s,w)=>s+(parseFloat(w.balanceDue)||0),0);
+
+  // All stage history flattened
+  const allHistory = [];
+  clientWorks.forEach(w => w.stageHistory.forEach(sh => allHistory.push({...sh, workService:w.serviceType, workId:w.id})));
+  allHistory.sort((a,b)=>b.changedAt-a.changedAt);
+
+  const initials = c.name.split(' ').slice(0,2).map(x=>x[0]).join('').toUpperCase();
+
+  document.getElementById('content').innerHTML = `
+    <div class="detail-back" onclick="navigate('clients')">← Back to Clients</div>
+    <div class="detail-profile-card">
+      <div class="detail-profile-top">
+        <div class="detail-avatar">${initials}</div>
+        <div style="flex:1">
+          <div class="detail-name">${c.name}</div>
+          <div class="detail-sub"><span class="btype-pill">${c.businessType}</span> &nbsp;${statusPill(c.status)} &nbsp;Onboarded ${formatDate(c.onboardedDate)}</div>
+        </div>
+        <div class="detail-actions">
+          <button class="btn btn-secondary" onclick="editClient('${c.id}')">✏️ Edit</button>
+        </div>
+      </div>
+      <div class="detail-fields">
+        <div class="detail-field"><label>Mobile</label><div class="val">${c.mobile||'—'}</div></div>
+        <div class="detail-field"><label>Email</label><div class="val">${c.email||'—'}</div></div>
+        <div class="detail-field"><label>Assigned Partner</label><div class="val">${partner.name||'—'}</div></div>
+        <div class="detail-field"><label>PAN</label><div class="val mono">${c.pan||'—'}</div></div>
+        <div class="detail-field"><label>GST</label><div class="val mono">${c.gst||'—'}</div></div>
+        <div class="detail-field"><label>Aadhar</label><div class="val mono">${c.aadhar||'—'}</div></div>
+        <div class="detail-field" style="grid-column:1/-1"><label>Address</label><div class="val">${c.address||'—'}</div></div>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-section-title">💰 Payment Summary</div>
+      <div class="payment-summary">
+        <div class="payment-card blue"><div class="p-label">Total Fees</div><div class="p-val">${formatCurrency(totalFees)}</div></div>
+        <div class="payment-card green"><div class="p-label">Amount Received</div><div class="p-val">${formatCurrency(totalPaid)}</div></div>
+        <div class="payment-card red"><div class="p-label">Balance Due</div><div class="p-val">${formatCurrency(totalBalance)}</div></div>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-section-title">📋 Assigned Work (${clientWorks.length})</div>
+      ${clientWorks.length ? `<div class="card"><div class="table-scroll"><table class="data-table">
+        <thead><tr><th>Service</th><th>Stage</th><th>Partner</th><th>Deadline</th><th>Fees</th><th>Balance</th><th>Documents</th></tr></thead>
+        <tbody>${clientWorks.map(w=>{
+          const doc = docByWork[w.id];
+          const docHtml = doc ? `<span style="color:var(--green);font-size:11px">✓ ${doc.received.length}</span> / <span style="color:var(--red);font-size:11px">⏳ ${doc.pending.length}</span>` : '—';
+          const dl = isOverdue(w.deadline)&&!['Completed','Invoice Sent'].includes(w.stage) ? `<span style="color:var(--red);font-weight:600">${formatDate(w.deadline)}</span>` : formatDate(w.deadline);
+          return `<tr><td><strong>${w.serviceType}</strong></td><td>${stagePill(w.stage)}</td><td>${(pm[w.assignedPartner]||{}).name||'—'}</td><td>${dl}</td><td>${formatCurrency(w.feesAgreed)}</td><td style="color:var(--red);font-weight:600">${formatCurrency(w.balanceDue)}</td><td>${docHtml}</td></tr>`;
+        }).join('')}</tbody>
+      </table></div></div>` : '<div class="empty-state">No work assigned yet</div>'}
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-section-title">📁 Document Checklist</div>
+      ${clientDocs.length ? clientDocs.map(doc=>{
+        const w = clientWorks.find(x=>x.id===doc.workId)||{};
+        return `<div class="card" style="margin-bottom:10px"><div class="card-header"><h3>${w.serviceType||'Work'}</h3><span class="card-meta">Updated ${formatDate(new Date(doc.updatedAt).toISOString().split('T')[0])}</span></div><div class="card-body-pad"><div style="margin-bottom:8px"><strong style="font-size:12px;color:var(--green)">✅ Received (${doc.received.length})</strong><div class="doc-list" style="margin-top:6px">${doc.received.map(d=>`<span class="doc-chip received">${d}</span>`).join('')}</div></div>${doc.pending.length?`<div><strong style="font-size:12px;color:var(--red)">⏳ Pending (${doc.pending.length})</strong><div class="doc-list" style="margin-top:6px">${doc.pending.map(d=>`<span class="doc-chip pending">${d}</span>`).join('')}</div></div>`:''}</div></div>`;
+      }).join('') : '<div class="empty-state">No documents tracked yet</div>'}
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-section-title">🕑 Stage History</div>
+      ${allHistory.length ? `<div class="timeline">${allHistory.map(e=>`<div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><div class="timeline-stage">${e.workService} → ${stagePill(e.stage)}</div><div class="timeline-meta">${formatDate(new Date(e.changedAt).toISOString().split('T')[0])} · ${timeAgo(e.changedAt)}</div>${e.note?`<div class="timeline-note">"${e.note}"</div>`:''}</div></div>`).join('')}</div>` : '<div class="empty-state">No history yet</div>'}
+    </div>`;
+}
+
+// ── ADD / EDIT CLIENT MODAL ──
+function addClient() { openClientModal(null); }
+function editClient(id) {
+  const clients = getData('clients')||[];
+  const c = clients.find(x=>x.id===id);
+  openClientModal(c);
+}
+
+function openClientModal(client) {
+  const isEdit = !!client;
+  const partners = getData('partners')||[];
+  const c = client || {name:'',mobile:'',email:'',address:'',pan:'',gst:'',aadhar:'',businessType:'',onboardedDate:todayISO(),assignedPartner:'',status:'Active'};
+
+  openModal(`
+  <div class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>${isEdit?'✏️ Edit Client':'👤 Add New Client'}</h3>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Client Name <span class="req">*</span></label>
+            <input class="form-control" id="fc-name" value="${esc(c.name)}" placeholder="Full legal name">
+            <div class="field-error" id="fc-name-err">Name is required</div>
+          </div>
+          <div class="form-group">
+            <label>Mobile Number</label>
+            <input class="form-control" id="fc-mobile" value="${esc(c.mobile)}" placeholder="10-digit mobile (optional)" maxlength="10">
+            <div class="field-error" id="fc-mobile-err">Enter valid 10-digit mobile</div>
+          </div>
+          <div class="form-group">
+            <label>Email ID</label>
+            <input class="form-control" id="fc-email" value="${esc(c.email)}" placeholder="email@example.com" type="email">
+            <div class="field-error" id="fc-email-err">Enter valid email address</div>
+          </div>
+          <div class="form-group full">
+            <label>Address</label>
+            <textarea class="form-control" id="fc-address" placeholder="Full address">${esc(c.address)}</textarea>
+          </div>
+          <div class="form-group">
+            <label>PAN Number</label>
+            <input class="form-control" id="fc-pan" value="${esc(c.pan)}" placeholder="AAAAA9999A" maxlength="10" style="text-transform:uppercase">
+            <div class="field-error" id="fc-pan-err">PAN must match AAAAA9999A format</div>
+          </div>
+          <div class="form-group">
+            <label>GST Number</label>
+            <input class="form-control" id="fc-gst" value="${esc(c.gst)}" placeholder="15-character GST" maxlength="15" style="text-transform:uppercase">
+            <div class="field-error" id="fc-gst-err">GST must be 15 characters</div>
+          </div>
+          <div class="form-group">
+            <label>Aadhar Number</label>
+            <input class="form-control" id="fc-aadhar" value="" placeholder="12-digit Aadhar (stored masked)" maxlength="12">
+            <div class="field-error" id="fc-aadhar-err">Aadhar must be 12 digits</div>
+            ${c.aadhar?`<div style="font-size:11px;color:var(--text-muted);margin-top:4px">Currently stored: ${c.aadhar}</div>`:''}
+          </div>
+          <div class="form-group">
+            <label>Business Type <span class="req">*</span></label>
+            <select class="form-control" id="fc-businessType">
+              <option value="">— Select —</option>
+              ${['Proprietor','Partnership','Pvt Ltd','LLP','Trust'].map(t=>`<option value="${t}" ${c.businessType===t?'selected':''}>${t}</option>`).join('')}
+            </select>
+            <div class="field-error" id="fc-businessType-err">Please select business type</div>
+          </div>
+          <div class="form-group">
+            <label>Onboarded Date <span class="req">*</span></label>
+            <input class="form-control" id="fc-onboardedDate" type="date" value="${c.onboardedDate||todayISO()}">
+            <div class="field-error" id="fc-onboardedDate-err">Onboarded date is required</div>
+          </div>
+          <div class="form-group">
+            <label>Assigned Partner <span class="req">*</span></label>
+            <select class="form-control" id="fc-assignedPartner">
+              <option value="">— Select Partner —</option>
+              ${partners.map(p=>`<option value="${p.id}" ${c.assignedPartner===p.id?'selected':''}>${p.name}</option>`).join('')}
+            </select>
+            <div class="field-error" id="fc-assignedPartner-err">Please assign a partner</div>
+          </div>
+          <div class="form-group" style="justify-content:center;padding-top:20px">
+            <label>Status</label>
+            <div class="toggle-wrap" style="margin-top:8px">
+              <label class="toggle"><input type="checkbox" id="fc-status" ${c.status==='Active'?'checked':''}><span class="toggle-slider"></span></label>
+              <span class="toggle-label" id="fc-status-label">${c.status==='Active'?'Active':'Inactive'}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveClient('${isEdit?c.id:''}')">${isEdit?'Save Changes':'Add Client'}</button>
+      </div>
+    </div>
+  </div>`);
+
+  // Live status label
+  document.getElementById('fc-status').addEventListener('change', function() {
+    document.getElementById('fc-status-label').textContent = this.checked ? 'Active' : 'Inactive';
+  });
+  // Auto-uppercase PAN/GST
+  ['fc-pan','fc-gst'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.addEventListener('input', function(){ this.value = this.value.toUpperCase(); });
+  });
+}
+
+function saveClient(id) {
+  const fields = ['fc-name','fc-mobile','fc-email','fc-pan','fc-gst','fc-aadhar','fc-businessType','fc-onboardedDate','fc-assignedPartner'];
+  clearAllErrors(fields);
+  let valid = true;
+
+  const name          = document.getElementById('fc-name').value.trim();
+  const mobile        = document.getElementById('fc-mobile').value.trim();
+  const email         = document.getElementById('fc-email').value.trim();
+  const address       = document.getElementById('fc-address').value.trim();
+  const pan           = document.getElementById('fc-pan').value.trim().toUpperCase();
+  const gst           = document.getElementById('fc-gst').value.trim().toUpperCase();
+  const aadharRaw     = document.getElementById('fc-aadhar').value.trim();
+  const businessType  = document.getElementById('fc-businessType').value;
+  const onboardedDate = document.getElementById('fc-onboardedDate').value;
+  const assignedPartner = document.getElementById('fc-assignedPartner').value;
+  const status        = document.getElementById('fc-status').checked ? 'Active' : 'Inactive';
+
+  if(!name)            { showFieldError('fc-name','Name is required'); valid=false; }
+  if(mobile && !VALIDATORS.mobile(mobile)) { showFieldError('fc-mobile','Enter valid 10-digit mobile number'); valid=false; }
+  if(email && !VALIDATORS.email(email))   { showFieldError('fc-email','Enter valid email address'); valid=false; }
+  if(pan && !VALIDATORS.pan(pan)){ showFieldError('fc-pan','PAN format: AAAAA9999A (5 letters, 4 digits, 1 letter)'); valid=false; }
+  if(gst && !VALIDATORS.gst(gst)){ showFieldError('fc-gst','GST must be exactly 15 characters'); valid=false; }
+  if(aadharRaw && !VALIDATORS.aadhar(aadharRaw)){ showFieldError('fc-aadhar','Aadhar must be exactly 12 digits'); valid=false; }
+  if(!businessType)    { showFieldError('fc-businessType','Please select a business type'); valid=false; }
+  if(!onboardedDate)   { showFieldError('fc-onboardedDate','Onboarded date is required'); valid=false; }
+  if(!assignedPartner) { showFieldError('fc-assignedPartner','Please assign a partner'); valid=false; }
+
+  if(!valid) return;
+
+  const clients = getData('clients')||[];
+
+  // Resolve Aadhar: if new value entered, mask it; otherwise keep existing
+  let aadhar = '';
+  if(aadharRaw) {
+    aadhar = maskAadhar(aadharRaw);
+  } else if(id) {
+    const existing = clients.find(x=>x.id===id);
+    aadhar = existing ? existing.aadhar : '';
+  }
+
+  if(id) {
+    // Edit
+    const idx = clients.findIndex(x=>x.id===id);
+    if(idx>-1) {
+      clients[idx] = {...clients[idx], name, mobile, email, address, pan, gst, aadhar, businessType, onboardedDate, assignedPartner, status};
+      saveData('clients', clients);
+      closeModal();
+      showToast('Client updated successfully');
+      setTimeout(()=>showToast('💡 Remember to backup data to Google Drive','success'),3200);
+      navigate('clients', {view: id});
+    }
+  } else {
+    // Add
+    const newClient = {id:generateId(), name, mobile, email, address, pan, gst, aadhar, businessType, onboardedDate, assignedPartner, status, createdAt:Date.now()};
+    clients.push(newClient);
+    saveData('clients', clients);
+    closeModal();
+    showToast('Client added successfully');
+    navigate('clients');
+  }
+}
+
+function deleteClient(id) {
+  const clients = getData('clients')||[];
+  const c = clients.find(x=>x.id===id);
+  if(!c) return;
+  const works = getData('works')||[];
+  const workCount = works.filter(w=>w.clientId===id).length;
+
+  openModal(`
+  <div class="modal-backdrop">
+    <div class="modal modal-sm">
+      <div class="modal-header"><h3>🗑️ Delete Client</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
+      <div class="modal-body">
+        <div class="confirm-text">Are you sure you want to delete <strong>${esc(c.name)}</strong>?</div>
+        ${workCount>0?`<div class="confirm-sub" style="color:var(--red)">⚠️ This client has ${workCount} work record(s). Deleting will NOT remove the work records.</div>`:''}
+        <div class="confirm-sub">This action cannot be undone.</div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-danger" onclick="confirmDeleteClient('${id}')">Delete Client</button>
+      </div>
+    </div>
+  </div>`);
+}
+
+function confirmDeleteClient(id) {
+  const clients = getData('clients')||[];
+  saveData('clients', clients.filter(x=>x.id!==id));
+  // Also remove documents linked to this client
+  const docs = getData('documents')||[];
+  saveData('documents', docs.filter(d=>d.clientId!==id));
+  closeModal();
+  showToast('Client deleted');
+  navigate('clients');
+}
+
+// ═══════════════════════════════════════
+// ── PARTNERS PAGE ──
+// ═══════════════════════════════════════
+
+function renderPartnersPage(params) {
+  if(params && params.view) { renderPartnerDetail(params.view); return; }
+  _drawPartnersList();
+}
+
+function _drawPartnersList() {
+  const partners = getData('partners')||[];
+  const works    = getData('works')  ||[];
+
+  const rows = partners.map(p => {
+    const pw = works.filter(w=>w.assignedPartner===p.id);
+    const active = pw.filter(w=>!['Completed','Invoice Sent'].includes(w.stage)).length;
+    return `<tr>
+      <td><strong style="cursor:pointer;color:var(--accent)" onclick="viewPartner('${p.id}')">${p.name}</strong></td>
+      <td>${p.mobile||'—'}</td>
+      <td>${p.email||'—'}</td>
+      <td><span class="btype-pill">${p.role}</span></td>
+      <td class="td-num">${active}</td>
+      <td class="td-actions">
+        <button class="btn btn-secondary btn-sm" onclick="viewPartner('${p.id}')">View</button>
+        <button class="btn btn-secondary btn-sm" onclick="editPartner('${p.id}')">Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="deletePartner('${p.id}')">Delete</button>
+      </td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('content').innerHTML = `
+    <div class="page-header">
+      <div><h2>Partners</h2><div class="subtitle">${partners.length} partner(s)</div></div>
+      <div class="page-header-actions"><button class="btn btn-primary" onclick="addPartner()">+ Add Partner</button></div>
+    </div>
+    <div class="card">
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Name</th><th>Mobile</th><th>Email</th><th>Role</th><th style="text-align:right">Active Works</th><th style="text-align:right">Actions</th></tr></thead>
+          <tbody>${rows||'<tr><td colspan="6"><div class="empty-state"><div class="es-icon">🤝</div>No partners yet</div></td></tr>'}</tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+// ── VIEW PARTNER ──
+function viewPartner(id) { navigate('partners', {view:id}); }
+
+function renderPartnerDetail(id) {
+  const partners = getData('partners')||[];
+  const works    = getData('works')  ||[];
+  const clients  = getData('clients')||[];
+  const p = partners.find(x=>x.id===id);
+  if(!p) { _drawPartnersList(); return; }
+  const cm = Object.fromEntries(clients.map(c=>[c.id,c]));
+
+  const pw = works.filter(w=>w.assignedPartner===id);
+  const now = new Date(); now.setDate(1); now.setHours(0,0,0,0);
+
+  const completed = pw.filter(w=>['Completed','Invoice Sent'].includes(w.stage));
+  const active    = pw.filter(w=>!['Completed','Invoice Sent'].includes(w.stage));
+  const overdue   = active.filter(w=>isOverdue(w.deadline));
+  const doneThisMonth = completed.filter(w=>{ const l=w.stageHistory[w.stageHistory.length-1]; return l&&l.changedAt>=now.getTime(); });
+
+  // By stage
+  const stages=['Client Onboarded','Work Assigned','In Progress','Under Review','Completed','Invoice Sent'];
+  const stageCount={};
+  stages.forEach(s=>{ stageCount[s]=pw.filter(w=>w.stage===s).length; });
+
+  // By service type
+  const serviceTypes = [...new Set(pw.map(w=>w.serviceType))];
+  const serviceCount = Object.fromEntries(serviceTypes.map(s=>[s, pw.filter(w=>w.serviceType===s).length]));
+
+  const initials = p.name.split(' ').slice(0,2).map(x=>x[0]).join('').toUpperCase();
+
+  document.getElementById('content').innerHTML = `
+    <div class="detail-back" onclick="navigate('partners')">← Back to Partners</div>
+    <div class="partner-profile-card">
+      <div class="partner-profile-top">
+        <div class="partner-avatar">${initials}</div>
+        <div style="flex:1;margin-left:14px">
+          <div class="detail-name">${p.name}</div>
+          <div class="detail-sub"><span class="btype-pill">${p.role}</span></div>
+          <div style="display:flex;gap:18px;margin-top:10px">
+            <span style="font-size:13px">📱 ${p.mobile||'—'}</span>
+            <span style="font-size:13px">✉️ ${p.email||'—'}</span>
+          </div>
+        </div>
+        <div class="detail-actions">
+          <button class="btn btn-secondary" onclick="editPartner('${p.id}')">✏️ Edit</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-section-title">📈 Performance This Month</div>
+      <div class="perf-grid">
+        <div class="perf-card"><div class="pc-label">Completed</div><div class="pc-val" style="color:var(--green)">${doneThisMonth.length}</div></div>
+        <div class="perf-card"><div class="pc-label">In Progress</div><div class="pc-val" style="color:var(--accent)">${active.length}</div></div>
+        <div class="perf-card"><div class="pc-label">Overdue</div><div class="pc-val" style="color:var(--red)">${overdue.length}</div></div>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-section-title">📊 Workload by Stage</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${stages.map(s=>`<div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px 14px;min-width:100px;text-align:center"><div style="font-size:20px;font-weight:800;color:var(--accent)">${stageCount[s]}</div><div style="font-size:11px;color:var(--text-secondary);margin-top:3px">${s}</div></div>`).join('')}
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-section-title">🗂️ By Service Type</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${serviceTypes.length ? serviceTypes.map(s=>`<div style="background:var(--purple-light);border:1px solid var(--purple);border-radius:6px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--purple)">${s} <span style="background:var(--purple);color:#fff;border-radius:4px;padding:1px 6px;font-size:11px;margin-left:4px">${serviceCount[s]}</span></div>`).join('') : '<span style="color:var(--text-muted);font-size:13px">No work yet</span>'}
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-section-title">📋 Assigned Work (${pw.length})</div>
+      ${pw.length ? `<div class="card"><div class="table-scroll"><table class="data-table">
+        <thead><tr><th>Client</th><th>Service</th><th>Stage</th><th>Deadline</th><th>Priority</th><th>Balance</th></tr></thead>
+        <tbody>${pw.map(w=>{
+          const c=cm[w.clientId]||{};
+          const dl=isOverdue(w.deadline)&&!['Completed','Invoice Sent'].includes(w.stage)?`<span style="color:var(--red);font-weight:600">${formatDate(w.deadline)}</span>`:formatDate(w.deadline);
+          return `<tr><td><span style="cursor:pointer;color:var(--accent);font-weight:600" onclick="viewClient('${c.id}')">${c.name||'—'}</span></td><td>${w.serviceType}</td><td>${stagePill(w.stage)}</td><td>${dl}</td><td>${priorityPill(w.priority)}</td><td style="color:var(--red);font-weight:600">${formatCurrency(w.balanceDue)}</td></tr>`;
+        }).join('')}</tbody>
+      </table></div></div>` : '<div class="empty-state">No work assigned yet</div>'}
+    </div>`;
+}
+
+// ── ADD / EDIT PARTNER MODAL ──
+function addPartner() { openPartnerModal(null); }
+function editPartner(id) {
+  const partners = getData('partners')||[];
+  openPartnerModal(partners.find(x=>x.id===id)||null);
+}
+
+function openPartnerModal(partner) {
+  const isEdit = !!partner;
+  const p = partner || {name:'',mobile:'',email:'',role:''};
+  openModal(`
+  <div class="modal-backdrop">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>${isEdit?'✏️ Edit Partner':'🤝 Add Partner'}</h3>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Full Name <span class="req">*</span></label>
+            <input class="form-control" id="fp-name" value="${esc(p.name)}" placeholder="Partner's full name">
+            <div class="field-error" id="fp-name-err">Name is required</div>
+          </div>
+          <div class="form-group">
+            <label>Mobile Number <span class="req">*</span></label>
+            <input class="form-control" id="fp-mobile" value="${esc(p.mobile)}" placeholder="10-digit mobile" maxlength="10">
+            <div class="field-error" id="fp-mobile-err">Enter valid 10-digit mobile</div>
+          </div>
+          <div class="form-group">
+            <label>Email ID</label>
+            <input class="form-control" id="fp-email" value="${esc(p.email)}" placeholder="email@firm.com" type="email">
+            <div class="field-error" id="fp-email-err">Enter valid email</div>
+          </div>
+          <div class="form-group full">
+            <label>Role <span class="req">*</span></label>
+            <select class="form-control" id="fp-role">
+              <option value="">— Select Role —</option>
+              ${['Managing Partner','Partner','Associate'].map(r=>`<option value="${r}" ${p.role===r?'selected':''}>${r}</option>`).join('')}
+            </select>
+            <div class="field-error" id="fp-role-err">Please select a role</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="savePartner('${isEdit?p.id:''}')">${isEdit?'Save Changes':'Add Partner'}</button>
+      </div>
+    </div>
+  </div>`);
+}
+
+function savePartner(id) {
+  const fields = ['fp-name','fp-mobile','fp-email','fp-role'];
+  clearAllErrors(fields);
+  let valid = true;
+
+  const name   = document.getElementById('fp-name').value.trim();
+  const mobile = document.getElementById('fp-mobile').value.trim();
+  const email  = document.getElementById('fp-email').value.trim();
+  const role   = document.getElementById('fp-role').value;
+
+  if(!name)   { showFieldError('fp-name','Name is required'); valid=false; }
+  if(!VALIDATORS.mobile(mobile)) { showFieldError('fp-mobile','Enter valid 10-digit mobile'); valid=false; }
+  if(!VALIDATORS.email(email))   { showFieldError('fp-email','Enter valid email address'); valid=false; }
+  if(!role)   { showFieldError('fp-role','Please select a role'); valid=false; }
+
+  if(!valid) return;
+
+  const partners = getData('partners')||[];
+  if(id) {
+    const idx = partners.findIndex(x=>x.id===id);
+    if(idx>-1) { partners[idx]={...partners[idx],name,mobile,email,role}; }
+    saveData('partners',partners);
+    closeModal();
+    showToast('Partner updated');
+    navigate('partners',{view:id});
+  } else {
+    partners.push({id:generateId(),name,mobile,email,role,createdAt:Date.now()});
+    saveData('partners',partners);
+    closeModal();
+    showToast('Partner added');
+    navigate('partners');
+  }
+}
+
+function deletePartner(id) {
+  const partners = getData('partners')||[];
+  const p = partners.find(x=>x.id===id);
+  if(!p) return;
+  const works = getData('works')||[];
+  const wc = works.filter(w=>w.assignedPartner===id).length;
+  openModal(`
+  <div class="modal-backdrop">
+    <div class="modal modal-sm">
+      <div class="modal-header"><h3>🗑️ Delete Partner</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
+      <div class="modal-body">
+        <div class="confirm-text">Delete <strong>${esc(p.name)}</strong> (${p.role})?</div>
+        ${wc>0?`<div class="confirm-sub" style="color:var(--red)">⚠️ ${wc} work record(s) are assigned to this partner.</div>`:''}
+        <div class="confirm-sub">This cannot be undone.</div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-danger" onclick="confirmDeletePartner('${id}')">Delete Partner</button>
+      </div>
+    </div>
+  </div>`);
+}
+
+function confirmDeletePartner(id) {
+  const partners = getData('partners')||[];
+  saveData('partners', partners.filter(x=>x.id!==id));
+  closeModal();
+  showToast('Partner deleted');
+  navigate('partners');
+}
+
+// ═══════════════════════════════════════
+// GLOBAL SEARCH
+// ═══════════════════════════════════════
+
+let searchTimer;
+function handleSearch(q) {
+  clearTimeout(searchTimer);
+  const el = document.getElementById('search-results');
+  if(!q.trim()) { el.classList.remove('visible'); return; }
+  searchTimer = setTimeout(()=>{
+    const qlo = q.toLowerCase();
+    const clients = getData('clients')||[], works = getData('works')||[];
+    const cm = Object.fromEntries(clients.map(c=>[c.id,c.name]));
+    const mc = clients.filter(c=>c.name.toLowerCase().includes(qlo)||(c.mobile&&c.mobile.includes(qlo))||(c.pan&&c.pan.toLowerCase().includes(qlo))||(c.gst&&c.gst.toLowerCase().includes(qlo))).slice(0,5);
+    const mw = works.filter(w=>w.serviceType.toLowerCase().includes(qlo)||(cm[w.clientId]||'').toLowerCase().includes(qlo)).slice(0,5);
+    let h='';
+    if(mc.length){ h+=`<div class="search-result-group"><h4>Clients</h4>${mc.map(c=>`<div class="search-result-item" onmousedown="closeSearchAndGo('clients','${c.id}')">👥 ${c.name}<span class="ri-label">${c.businessType}</span></div>`).join('')}</div>`; }
+    if(mw.length){ h+=`<div class="search-result-group"><h4>Work</h4>${mw.map(w=>`<div class="search-result-item" onmousedown="closeSearchAndGo('work','${w.id}')">📋 ${cm[w.clientId]||'—'} · ${w.serviceType}<span class="ri-label">${w.stage}</span></div>`).join('')}</div>`; }
+    el.innerHTML = h||'<div style="color:var(--text-muted);font-size:13px">No results</div>';
+    el.classList.add('visible');
+  },200);
+}
+function closeSearchAndGo(page, id) {
+  document.getElementById('search-results').classList.remove('visible');
+  document.getElementById('globalSearch').value='';
+  navigate(page, id ? {view:id} : undefined);
+}
+function hideSearchResults() { setTimeout(()=>document.getElementById('search-results').classList.remove('visible'),200); }
+
+// ═══════════════════════════════════════
+// UTILITIES
+// ═══════════════════════════════════════
+
+function esc(s) { return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebarOverlay').classList.toggle('visible'); }
+function closeSidebar() { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebarOverlay').classList.remove('visible'); }
+function setHeaderDate() {
+  const d=new Date(), days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  document.getElementById('headerDate').textContent=`${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+
+// ═══════════════════════════════════════
+// DEADLINE ENGINE
+// ═══════════════════════════════════════
+function getWorkUrgency(w){
+  if(!isActive(w))return'done';
+  if(isOverdue(w.deadline))return'overdue';
+  if(isDueToday(w.deadline))return'today';
+  if(isDueIn3Days(w.deadline))return'soon';
+  return'ok';
+}
+function deadlinePillHtml(deadline,stage){
+  if(['Completed','Invoice Sent'].includes(stage))return`<span class="deadline-pill ok">${formatDate(deadline)}</span>`;
+  if(isOverdue(deadline))return`<span class="deadline-pill overdue">⚠ Overdue ${formatDate(deadline)}</span>`;
+  if(isDueToday(deadline))return`<span class="deadline-pill today">🔥 Due Today</span>`;
+  if(isDueIn3Days(deadline))return`<span class="deadline-pill soon">⏰ Due Soon ${formatDate(deadline)}</span>`;
+  return`<span class="deadline-pill ok">${formatDate(deadline)}</span>`;
+}
+function runDeadlineEngine(){
+  const works=getData('works')||[],clients=getData('clients')||[],partners=getData('partners')||[];
+  const cm=Object.fromEntries(clients.map(c=>[c.id,c])),pm=Object.fromEntries(partners.map(p=>[p.id,p]));
+  const urgent=works.filter(w=>isActive(w)&&(isOverdue(w.deadline)||isDueToday(w.deadline)));
+  const badge=document.getElementById('notifBadge');
+  if(badge)badge.textContent=urgent.length;
+  const body=document.getElementById('notifDropdownBody');
+  if(body){
+    if(!urgent.length){body.innerHTML='<div class="empty-state" style="padding:20px">🎉 All on track!</div>';}
+    else{body.innerHTML=urgent.map(w=>{const c=cm[w.clientId]||{},p=pm[w.assignedPartner]||{},u=getWorkUrgency(w);return`<div class="notif-dropdown-item" onclick="closeNotifDropdown();navigate('work',{view:'${w.id}'})"><div class="notif-item-title">${c.name||'—'} · ${w.serviceType} <span class="notif-item-badge ${u==='overdue'?'overdue':'today'}">${u==='overdue'?'OVERDUE':'TODAY'}</span></div><div class="notif-item-meta">📅 ${formatDate(w.deadline)} · 👤 ${p.name||'—'}</div></div>`;}).join('');}
+  }
+}
+function toggleNotifDropdown(){const dd=document.getElementById('notifDropdown');dd.classList.toggle('visible');if(dd.classList.contains('visible'))runDeadlineEngine();}
+function closeNotifDropdown(){document.getElementById('notifDropdown').classList.remove('visible');}
+document.addEventListener('click',function(e){const btn=document.getElementById('notifBtn'),dd=document.getElementById('notifDropdown');if(dd&&btn&&!btn.contains(e.target)&&!dd.contains(e.target))dd.classList.remove('visible');});
+
+// ═══════════════════════════════════════
+// WORK TRACKER PAGE
+// ═══════════════════════════════════════
+let workState={viewMode:'table',search:'',filterStage:'',filterPartner:'',filterService:'',filterPriority:'',deadlineFrom:'',deadlineTo:'',overdueOnly:false,page:1,perPage:20};
+
+function renderWorkPage(params){
+  if(params&&params.view){renderWorkDetail(params.view);return;}
+  if(params&&params.filterStage){workState.filterStage=params.filterStage;}
+  workState.page=1;_drawWorkPage();
+}
+
+function _drawWorkPage(){
+  const works=getData('works')||[],clients=getData('clients')||[],partners=getData('partners')||[];
+  const cm=Object.fromEntries(clients.map(c=>[c.id,c]));
+  const pm=Object.fromEntries(partners.map(p=>[p.id,p]));
+  let filtered=works.filter(w=>{
+    const q=workState.search.toLowerCase(),c=cm[w.clientId]||{};
+    const ms=!q||(c.name||'').toLowerCase().includes(q)||w.serviceType.toLowerCase().includes(q)||((pm[w.assignedPartner]||{}).name||'').toLowerCase().includes(q);
+    return ms&&(!workState.filterStage||w.stage===workState.filterStage)&&(!workState.filterPartner||w.assignedPartner===workState.filterPartner)&&(!workState.filterService||w.serviceType===workState.filterService)&&(!workState.filterPriority||w.priority===workState.filterPriority)&&(!workState.deadlineFrom||w.deadline>=workState.deadlineFrom)&&(!workState.deadlineTo||w.deadline<=workState.deadlineTo)&&(!workState.overdueOnly||(isActive(w)&&isOverdue(w.deadline)));
+  });
+  const partnerOpts=partners.map(p=>`<option value="${p.id}" ${workState.filterPartner===p.id?'selected':''}>${p.name}</option>`).join('');
+  const serviceOpts=SERVICE_TYPES.map(s=>`<option value="${s}" ${workState.filterService===s?'selected':''}>${s}</option>`).join('');
+  const stageOpts=STAGES.map(s=>`<option value="${s}" ${workState.filterStage===s?'selected':''}>${s}</option>`).join('');
+  document.getElementById('content').innerHTML=`
+    <div class="page-header">
+      <div><h2>Work Tracker</h2><div class="subtitle">${works.length} total · ${works.filter(w=>isActive(w)).length} active</div></div>
+      <div class="page-header-actions">
+        <button class="btn btn-toggle ${workState.viewMode==='table'?'active':''}" onclick="setWorkView('table')">📋 Table</button>
+        <button class="btn btn-toggle ${workState.viewMode==='kanban'?'active':''}" onclick="setWorkView('kanban')">🗂️ Kanban</button>
+        <button class="btn btn-primary" onclick="addWork()">+ Add Work</button>
+      </div>
+    </div>
+    <div class="filters-bar">
+      <input class="filter-input search-wide" placeholder="🔍 Search client, service, partner…" value="${workState.search}" oninput="workFilter('search',this.value)">
+      <select class="filter-input" onchange="workFilter('filterStage',this.value)"><option value="">All Stages</option>${stageOpts}</select>
+      <select class="filter-input" onchange="workFilter('filterPartner',this.value)"><option value="">All Partners</option>${partnerOpts}</select>
+      <select class="filter-input" onchange="workFilter('filterService',this.value)"><option value="">All Services</option>${serviceOpts}</select>
+      <select class="filter-input" onchange="workFilter('filterPriority',this.value)"><option value="">All Priority</option><option value="High" ${workState.filterPriority==='High'?'selected':''}>High</option><option value="Medium" ${workState.filterPriority==='Medium'?'selected':''}>Medium</option><option value="Low" ${workState.filterPriority==='Low'?'selected':''}>Low</option></select>
+      <input class="filter-input" type="date" title="Deadline from" value="${workState.deadlineFrom}" onchange="workFilter('deadlineFrom',this.value)" style="width:140px">
+      <input class="filter-input" type="date" title="Deadline to" value="${workState.deadlineTo}" onchange="workFilter('deadlineTo',this.value)" style="width:140px">
+      <label class="toggle-wrap" style="cursor:pointer;white-space:nowrap"><label class="toggle"><input type="checkbox" ${workState.overdueOnly?'checked':''} onchange="workFilter('overdueOnly',this.checked)"><span class="toggle-slider"></span></label><span class="toggle-label">Overdue only</span></label>
+      <button class="btn btn-secondary btn-sm" onclick="clearWorkFilters()">Clear</button>
+    </div>
+    <div id="work-view-container"></div>`;
+  if(workState.viewMode==='table')_renderWorkTable(filtered,cm,pm);
+  else _renderKanban(filtered,cm,pm);
+}
+
+function _renderWorkTable(filtered,cm,pm){
+  const total=filtered.length,totalPages=Math.max(1,Math.ceil(total/workState.perPage));
+  if(workState.page>totalPages)workState.page=totalPages;
+  const start=(workState.page-1)*workState.perPage;
+  const pageItems=filtered.slice(start,start+workState.perPage);
+  const rows=pageItems.map(w=>{
+    const c=cm[w.clientId]||{},p=pm[w.assignedPartner]||{},urg=getWorkUrgency(w);
+    const rowClass=urg==='overdue'?'row-overdue':urg==='today'||urg==='soon'?'row-dueSoon':['Completed','Invoice Sent'].includes(w.stage)?'row-completed':'';
+    return`<tr class="${rowClass}"><td><strong style="cursor:pointer;color:var(--accent)" onclick="navigate('work',{view:'${w.id}'})">${c.name||'—'}</strong></td><td>${w.serviceType}</td><td>${p.name||'—'}</td><td>${stagePill(w.stage)}</td><td>${priorityPill(w.priority)}</td><td>${formatDate(w.startDate)}</td><td>${deadlinePillHtml(w.deadline,w.stage)}</td><td class="td-num">${formatCurrency(w.feesAgreed)}</td><td class="td-num" style="color:var(--red)">${formatCurrency(w.balanceDue)}</td><td class="td-actions"><select class="filter-input" style="padding:3px 6px;font-size:11px;width:auto" onchange="quickStageChange('${w.id}',this.value)">${STAGES.map(s=>`<option value="${s}" ${w.stage===s?'selected':''}>${s}</option>`).join('')}</select> <button class="btn btn-secondary btn-xs" onclick="navigate('work',{view:'${w.id}'})">View</button> <button class="btn btn-secondary btn-xs" onclick="editWork('${w.id}')">Edit</button> <button class="btn btn-danger btn-xs" onclick="deleteWork('${w.id}')">Del</button></td></tr>`;
+  }).join('');
+  let pageBtns=`<span class="page-info">Showing ${total?start+1:0}–${Math.min(start+workState.perPage,total)} of ${total}</span>`;
+  pageBtns+=`<button onclick="workPage(${workState.page-1})" ${workState.page<=1?'disabled':''}>‹ Prev</button>`;
+  paginationRange(workState.page,totalPages).forEach(p=>{if(p==='...')pageBtns+=`<button disabled>…</button>`;else pageBtns+=`<button class="${p===workState.page?'active':''}" onclick="workPage(${p})">${p}</button>`;});
+  pageBtns+=`<button onclick="workPage(${workState.page+1})" ${workState.page>=totalPages?'disabled':''}>Next ›</button>`;
+  document.getElementById('work-view-container').innerHTML=`<div class="card"><div class="table-scroll"><table class="data-table"><thead><tr><th>Client</th><th>Service</th><th>Partner</th><th>Stage</th><th>Priority</th><th>Start</th><th>Deadline</th><th style="text-align:right">Fees (₹)</th><th style="text-align:right">Balance (₹)</th><th style="text-align:right">Actions</th></tr></thead><tbody>${rows||'<tr><td colspan="10"><div class="empty-state"><div class="es-icon">📋</div>No work matches your filters</div></td></tr>'}</tbody></table></div><div class="pagination">${pageBtns}</div></div>`;
+}
+
+function _renderKanban(filtered,cm,pm){
+  const colColors={'Client Onboarded':'#0369a1','Work Assigned':'#6d28d9','In Progress':'#c2410c','Under Review':'#92400e','Completed':'#065f46','Invoice Sent':'#334155'};
+  const cols=STAGES.map(stage=>{
+    const cards=filtered.filter(w=>w.stage===stage),si=STAGES.indexOf(stage);
+    const prevStage=si>0?STAGES[si-1]:'',nextStage=si<STAGES.length-1?STAGES[si+1]:'';
+    const cardsHtml=cards.map(w=>{
+      const c=cm[w.clientId]||{},p=pm[w.assignedPartner]||{},urg=getWorkUrgency(w);
+      const cc=urg==='overdue'?'overdue':urg==='today'||urg==='soon'?'dueSoon':['Completed','Invoice Sent'].includes(w.stage)?'completed':'';
+      return`<div class="kanban-card ${cc}" onclick="navigate('work',{view:'${w.id}'})"><div class="kanban-card-client">${c.name||'—'}</div><div class="kanban-card-service">${w.serviceType}</div><div class="kanban-card-partner">👤 ${p.name||'—'}</div><div>${deadlinePillHtml(w.deadline,w.stage)}</div><div class="kanban-card-footer">${priorityPill(w.priority)}<div class="kanban-card-moves" onclick="event.stopPropagation()">${prevStage?`<button onclick="kanbanMove('${w.id}','${prevStage}')">← Prev</button>`:''} ${nextStage?`<button onclick="kanbanMove('${w.id}','${nextStage}')">Next →</button>`:''}</div></div></div>`;
+    }).join('');
+    return`<div class="kanban-col"><div class="kanban-col-header"><span class="kanban-col-title" style="color:${colColors[stage]}">${stage}</span><span class="kanban-col-count">${cards.length}</span></div><div class="kanban-cards">${cardsHtml||'<div style="font-size:12px;color:var(--text-muted);text-align:center;padding:16px">Empty</div>'}</div></div>`;
+  }).join('');
+  document.getElementById('work-view-container').innerHTML=`<div class="kanban-board">${cols}</div>`;
+}
+
+function kanbanMove(workId,newStage){
+  const works=getData('works')||[],idx=works.findIndex(w=>w.id===workId);
+  if(idx<0)return;
+  works[idx].stage=newStage;works[idx].stageHistory.push({stage:newStage,changedAt:Date.now(),note:'',by:''});
+  saveData('works',works);showToast(`Moved to "${newStage}"`);runDeadlineEngine();_drawWorkPage();
+}
+
+function quickStageChange(workId,newStage){
+  const works=getData('works')||[],idx=works.findIndex(w=>w.id===workId);
+  if(idx<0||works[idx].stage===newStage)return;
+  works[idx].stage=newStage;works[idx].stageHistory.push({stage:newStage,changedAt:Date.now(),note:'Stage updated',by:''});
+  saveData('works',works);showToast(`Stage → "${newStage}"`);runDeadlineEngine();
+}
+
+function workFilter(k,v){workState[k]=v;workState.page=1;_drawWorkPage();}
+function workPage(p){workState.page=p;_drawWorkPage();}
+function setWorkView(m){workState.viewMode=m;_drawWorkPage();}
+function clearWorkFilters(){workState={...workState,search:'',filterStage:'',filterPartner:'',filterService:'',filterPriority:'',deadlineFrom:'',deadlineTo:'',overdueOnly:false,page:1};_drawWorkPage();}
+
+function addWork(){openWorkModal(null);}
+function editWork(id){openWorkModal((getData('works')||[]).find(x=>x.id===id)||null);}
+
+function openWorkModal(work){
+  const isEdit=!!work,clients=getData('clients')||[],partners=getData('partners')||[];
+  const w=work||{clientId:'',serviceType:'GST Return',assignedPartner:'',stage:'Client Onboarded',priority:'Medium',startDate:todayISO(),deadline:'',feesAgreed:0,advancePaid:0,balanceDue:0,notes:''};
+  const bal=calculateBalance(w.feesAgreed,w.advancePaid);
+  openModal(`<div class="modal-backdrop"><div class="modal" style="max-width:680px"><div class="modal-header"><h3>${isEdit?'✏️ Edit Work':'📋 Add New Work'}</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
+  <div class="modal-body"><div class="form-grid">
+    <div class="form-group full"><label>Client <span class="req">*</span></label><select class="form-control" id="fw-clientId"><option value="">— Select Client —</option>${clients.map(c=>`<option value="${c.id}" ${w.clientId===c.id?'selected':''}>${c.name} (${c.businessType})</option>`).join('')}</select><div class="field-error" id="fw-clientId-err"></div></div>
+    <div class="form-group"><label>Service Type <span class="req">*</span></label><select class="form-control" id="fw-serviceType">${SERVICE_TYPES.map(s=>`<option value="${s}" ${w.serviceType===s?'selected':''}>${s}</option>`).join('')}</select></div>
+    <div class="form-group"><label>Assigned Partner <span class="req">*</span></label><select class="form-control" id="fw-assignedPartner"><option value="">— Select —</option>${partners.map(p=>`<option value="${p.id}" ${w.assignedPartner===p.id?'selected':''}>${p.name}</option>`).join('')}</select><div class="field-error" id="fw-assignedPartner-err"></div></div>
+    <div class="form-group"><label>Current Stage</label><select class="form-control" id="fw-stage">${STAGES.map(s=>`<option value="${s}" ${w.stage===s?'selected':''}>${s}</option>`).join('')}</select></div>
+    <div class="form-group"><label>Priority <span class="req">*</span></label><select class="form-control" id="fw-priority"><option value="High" ${w.priority==='High'?'selected':''}>High</option><option value="Medium" ${w.priority==='Medium'?'selected':''}>Medium</option><option value="Low" ${w.priority==='Low'?'selected':''}>Low</option></select></div>
+    <div class="form-group"><label>Start Date <span class="req">*</span></label><input class="form-control" id="fw-startDate" type="date" value="${w.startDate||todayISO()}"><div class="field-error" id="fw-startDate-err"></div></div>
+    <div class="form-group"><label>Deadline <span class="req">*</span></label><input class="form-control" id="fw-deadline" type="date" value="${w.deadline||''}"><div class="field-error" id="fw-deadline-err"></div></div>
+    <div class="form-group"><label>Fees Agreed (₹) <span class="req">*</span></label><input class="form-control" id="fw-feesAgreed" type="number" min="0" value="${w.feesAgreed||0}" oninput="recalcBalance()"><div class="field-error" id="fw-feesAgreed-err"></div></div>
+    <div class="form-group"><label>Advance Paid (₹)</label><input class="form-control" id="fw-advancePaid" type="number" min="0" value="${w.advancePaid||0}" oninput="recalcBalance()"></div>
+    <div class="form-group"><label>Balance Due (auto)</label><input class="form-control" id="fw-balanceDue" type="number" value="${bal}" disabled></div>
+    <div class="form-group full"><label>Notes</label><textarea class="form-control" id="fw-notes">${esc(w.notes||'')}</textarea></div>
+  </div></div>
+  <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveWork('${isEdit?w.id:''}')">${isEdit?'Save Changes':'Add Work'}</button></div></div></div>`);
+}
+
+function recalcBalance(){
+  const f=parseFloat(document.getElementById('fw-feesAgreed').value)||0;
+  const a=parseFloat(document.getElementById('fw-advancePaid').value)||0;
+  document.getElementById('fw-balanceDue').value=Math.max(0,f-a);
+}
+
+function saveWork(id){
+  clearAllErrors(['fw-clientId','fw-assignedPartner','fw-startDate','fw-deadline','fw-feesAgreed']);
+  let valid=true;
+  const clientId=document.getElementById('fw-clientId').value;
+  const serviceType=document.getElementById('fw-serviceType').value;
+  const assignedPartner=document.getElementById('fw-assignedPartner').value;
+  const stage=document.getElementById('fw-stage').value;
+  const priority=document.getElementById('fw-priority').value;
+  const startDate=document.getElementById('fw-startDate').value;
+  const deadline=document.getElementById('fw-deadline').value;
+  const feesAgreed=parseFloat(document.getElementById('fw-feesAgreed').value)||0;
+  const advancePaid=parseFloat(document.getElementById('fw-advancePaid').value)||0;
+  const balanceDue=calculateBalance(feesAgreed,advancePaid);
+  const notes=document.getElementById('fw-notes').value.trim();
+  if(!clientId){showFieldError('fw-clientId','Select a client');valid=false;}
+  if(!assignedPartner){showFieldError('fw-assignedPartner','Select a partner');valid=false;}
+  if(!startDate){showFieldError('fw-startDate','Required');valid=false;}
+  if(!deadline){showFieldError('fw-deadline','Required');valid=false;}
+  if(feesAgreed<=0){showFieldError('fw-feesAgreed','Enter fees');valid=false;}
+  if(!valid)return;
+  const works=getData('works')||[];
+  if(id){
+    const idx=works.findIndex(w=>w.id===id);
+    if(idx>-1){const prev=works[idx],hist=[...prev.stageHistory];if(prev.stage!==stage)hist.push({stage,changedAt:Date.now(),note:'Stage updated via edit',by:assignedPartner});works[idx]={...prev,clientId,serviceType,assignedPartner,stage,priority,startDate,deadline,feesAgreed,advancePaid,balanceDue,notes,stageHistory:hist};}
+    saveData('works',works);closeModal();showToast('Work updated');navigate('work',{view:id});
+  } else {
+    works.push({id:generateId(),clientId,serviceType,assignedPartner,stage,priority,startDate,deadline,feesAgreed,advancePaid,balanceDue,notes,stageHistory:[{stage,changedAt:Date.now(),note:'Work created',by:assignedPartner}],createdAt:Date.now()});
+    saveData('works',works);closeModal();showToast('Work added');navigate('work');
+  }
+  runDeadlineEngine();
+}
+
+function deleteWork(id){
+  const w=(getData('works')||[]).find(x=>x.id===id);if(!w)return;
+  const c=Object.fromEntries((getData('clients')||[]).map(x=>[x.id,x]))[w.clientId]||{};
+  openModal(`<div class="modal-backdrop"><div class="modal modal-sm"><div class="modal-header"><h3>🗑️ Delete Work</h3><button class="modal-close" onclick="closeModal()">✕</button></div><div class="modal-body"><div class="confirm-text">Delete <strong>${w.serviceType}</strong> for <strong>${c.name||'—'}</strong>?</div><div class="confirm-sub">Cannot be undone.</div></div><div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-danger" onclick="confirmDeleteWork('${id}')">Delete</button></div></div></div>`);
+}
+function confirmDeleteWork(id){saveData('works',(getData('works')||[]).filter(x=>x.id!==id));saveData('documents',(getData('documents')||[]).filter(d=>d.workId!==id));closeModal();showToast('Work deleted');navigate('work');runDeadlineEngine();}
+
+function renderWorkDetail(id){
+  const works=getData('works')||[],clients=getData('clients')||[],partners=getData('partners')||[],documents=getData('documents')||[];
+  const w=works.find(x=>x.id===id);if(!w){_drawWorkPage();return;}
+  const cm=Object.fromEntries(clients.map(c=>[c.id,c])),pm=Object.fromEntries(partners.map(p=>[p.id,p]));
+  const c=cm[w.clientId]||{},p=pm[w.assignedPartner]||{};
+  let doc=documents.find(d=>d.workId===id);
+  if(!doc){doc={id:generateId(),clientId:w.clientId,workId:id,received:[],pending:[],updatedAt:Date.now()};const docs=getData('documents')||[];docs.push(doc);saveData('documents',docs);}
+  const urg=getWorkUrgency(w);
+  const urgStyle=urg==='overdue'?'background:#fff5f5;border-color:#fca5a5':urg==='today'||urg==='soon'?'background:#fffbeb;border-color:#fde68a':'';
+  document.getElementById('content').innerHTML=`
+    <div class="detail-back" onclick="navigate('work')">← Back to Work Tracker</div>
+    <div class="detail-profile-card" style="${urgStyle}">
+      <div class="detail-profile-top">
+        <div class="detail-avatar" style="background:var(--purple)">📋</div>
+        <div style="flex:1"><div class="detail-name">${w.serviceType}</div><div class="detail-sub"><span style="cursor:pointer;color:var(--accent);font-weight:600" onclick="navigate('clients',{view:'${c.id}'})">${c.name||'—'}</span> · ${stagePill(w.stage)} · ${priorityPill(w.priority)}</div></div>
+        <div class="detail-actions"><button class="btn btn-secondary" onclick="editWork('${w.id}')">✏️ Edit</button> <button class="btn btn-danger" onclick="deleteWork('${w.id}')">🗑️</button></div>
+      </div>
+      <div class="work-info-grid">
+        <div class="work-info-field"><label>Partner</label><div class="val">${p.name||'—'}</div></div>
+        <div class="work-info-field"><label>Start Date</label><div class="val">${formatDate(w.startDate)}</div></div>
+        <div class="work-info-field"><label>Deadline</label><div class="val">${deadlinePillHtml(w.deadline,w.stage)}</div></div>
+        <div class="work-info-field"><label>Notes</label><div class="val" style="font-weight:400;font-size:12px">${esc(w.notes)||'—'}</div></div>
+      </div>
+    </div>
+
+    <div class="detail-section"><div class="detail-section-title">💰 Payment</div>
+      <div class="payment-summary">
+        <div class="payment-card blue"><div class="p-label">Fees Agreed</div><div class="p-val">${formatCurrency(w.feesAgreed)}</div></div>
+        <div class="payment-card green"><div class="p-label">Advance Paid</div><div class="p-val">${formatCurrency(w.advancePaid)}</div></div>
+        <div class="payment-card red"><div class="p-label">Balance Due</div><div class="p-val">${formatCurrency(w.balanceDue)}</div></div>
+      </div>
+      <div style="margin-top:12px"><button class="btn btn-success btn-sm" onclick="addPaymentModal('${w.id}')">💳 Add Payment</button></div>
+    </div>
+
+    <div class="detail-section"><div class="detail-section-title">🔄 Update Stage</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${STAGES.map(s=>`<button class="btn ${w.stage===s?'btn-primary':'btn-secondary'} btn-sm" onclick="changeStage('${w.id}','${s}')">${s}</button>`).join('')}</div>
+      <div style="margin-top:10px"><button class="btn btn-secondary btn-sm" onclick="addStageNoteModal('${w.id}')">📝 Add Note</button></div>
+    </div>
+
+    <div class="detail-section"><div class="detail-section-title">📁 Document Checklist</div>
+      <div id="doc-section-${id}">${renderDocSection(doc,id)}</div>
+    </div>
+
+    <div class="detail-section"><div class="detail-section-title">🕑 Stage History</div>
+      <div id="timeline-section-${id}">${renderTimelineSection(w,pm)}</div>
+    </div>`;
+}
+
+function renderDocSection(doc,workId){
+  return`<div class="card"><div class="card-body-pad">
+    <div style="margin-bottom:14px">
+      <strong style="font-size:12px;color:var(--green)">✅ Received (${doc.received.length})</strong>
+      <div class="doc-list" style="margin-top:6px">${doc.received.map((d,i)=>`<span class="doc-chip received" title="Click to remove" onclick="removeDoc('${workId}','received',${i})">${esc(d)} ✕</span>`).join('')||'<span style="color:var(--text-muted);font-size:12px">None yet</span>'}</div>
+      <div class="add-doc-row"><input type="text" id="add-received-${workId}" placeholder="Document name…" onkeydown="if(event.key==='Enter')addDoc('${workId}','received')"><button class="btn btn-success btn-sm" onclick="addDoc('${workId}','received')">+ Add</button></div>
+    </div>
+    <div>
+      <strong style="font-size:12px;color:var(--red)">⏳ Pending (${doc.pending.length})</strong>
+      <div class="doc-list" style="margin-top:6px">${doc.pending.map((d,i)=>`<span class="doc-chip pending" title="Click to mark received" onclick="markDocReceived('${workId}',${i})">${esc(d)} →✓</span>`).join('')||'<span style="color:var(--text-muted);font-size:12px">None</span>'}</div>
+      <div class="add-doc-row"><input type="text" id="add-pending-${workId}" placeholder="Pending document…" onkeydown="if(event.key==='Enter')addDoc('${workId}','pending')"><button class="btn btn-danger btn-sm" onclick="addDoc('${workId}','pending')">+ Add Pending</button></div>
+    </div>
+  </div></div>`;
+}
+
+function renderTimelineSection(w,pm){
+  const hist=[...w.stageHistory].reverse();
+  if(!hist.length)return'<div class="empty-state">No history yet</div>';
+  return`<div class="timeline">${hist.map((sh,i)=>{const bp=pm[sh.by]||{};const label=sh.stage.endsWith('(note)')?sh.stage.replace('(note)','')+'<span style="background:var(--yellow-light);color:#92400e;font-size:10px;padding:1px 5px;border-radius:3px;margin-left:6px">note</span>':stagePill(sh.stage);return`<div class="timeline-item"><div class="timeline-dot" style="${i===0?'background:var(--green);box-shadow:0 0 0 2px var(--green)':''}"></div><div class="timeline-content"><div class="timeline-stage">${label}</div><div class="timeline-meta">${formatDateTime(sh.changedAt)}${bp.name?' · '+bp.name:''}</div>${sh.note?`<div class="timeline-note">"${esc(sh.note)}"</div>`:''}</div></div>`;}).join('')}</div>`;
+}
+
+function addDoc(workId,type){
+  const inp=document.getElementById(`add-${type}-${workId}`);
+  if(!inp||!inp.value.trim())return;
+  const docs=getData('documents')||[],idx=docs.findIndex(d=>d.workId===workId);if(idx<0)return;
+  docs[idx][type].push(inp.value.trim());docs[idx].updatedAt=Date.now();saveData('documents',docs);inp.value='';
+  document.getElementById(`doc-section-${workId}`).innerHTML=renderDocSection(docs[idx],workId);
+}
+function removeDoc(workId,type,i){
+  const docs=getData('documents')||[],idx=docs.findIndex(d=>d.workId===workId);if(idx<0)return;
+  docs[idx][type].splice(i,1);docs[idx].updatedAt=Date.now();saveData('documents',docs);
+  document.getElementById(`doc-section-${workId}`).innerHTML=renderDocSection(docs[idx],workId);
+}
+function markDocReceived(workId,pi){
+  const docs=getData('documents')||[],idx=docs.findIndex(d=>d.workId===workId);if(idx<0)return;
+  const name=docs[idx].pending[pi];docs[idx].pending.splice(pi,1);if(!docs[idx].received.includes(name))docs[idx].received.push(name);docs[idx].updatedAt=Date.now();saveData('documents',docs);
+  document.getElementById(`doc-section-${workId}`).innerHTML=renderDocSection(docs[idx],workId);showToast(`"${name}" marked received`);
+}
+
+function changeStage(workId,newStage){
+  const works=getData('works')||[],idx=works.findIndex(w=>w.id===workId);if(idx<0)return;
+  if(works[idx].stage===newStage){showToast('Already at this stage','error');return;}
+  openModal(`<div class="modal-backdrop"><div class="modal modal-sm"><div class="modal-header"><h3>🔄 Change Stage</h3><button class="modal-close" onclick="closeModal()">✕</button></div><div class="modal-body"><p style="font-size:13px;margin-bottom:12px">Moving to <strong>${newStage}</strong></p><div class="form-group"><label>Note (optional)</label><textarea class="form-control" id="stage-note-input" rows="3" placeholder="e.g. Data verified…"></textarea></div></div><div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="confirmChangeStage('${workId}','${newStage}')">Confirm</button></div></div></div>`);
+}
+function confirmChangeStage(workId,newStage){
+  const note=document.getElementById('stage-note-input').value.trim();
+  const works=getData('works')||[],idx=works.findIndex(w=>w.id===workId);if(idx<0)return;
+  works[idx].stage=newStage;works[idx].stageHistory.push({stage:newStage,changedAt:Date.now(),note,by:works[idx].assignedPartner||''});
+  saveData('works',works);closeModal();showToast(`Stage → "${newStage}"`);runDeadlineEngine();renderWorkDetail(workId);
+}
+function addStageNoteModal(workId){
+  openModal(`<div class="modal-backdrop"><div class="modal modal-sm"><div class="modal-header"><h3>📝 Add Note</h3><button class="modal-close" onclick="closeModal()">✕</button></div><div class="modal-body"><div class="form-group"><label>Note</label><textarea class="form-control" id="stage-only-note" rows="4" placeholder="Enter note…"></textarea></div></div><div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveStageNote('${workId}')">Save Note</button></div></div></div>`);
+}
+function saveStageNote(workId){
+  const note=document.getElementById('stage-only-note').value.trim();if(!note){showToast('Note empty','error');return;}
+  const works=getData('works')||[],idx=works.findIndex(w=>w.id===workId);if(idx<0)return;
+  works[idx].stageHistory.push({stage:works[idx].stage+'(note)',changedAt:Date.now(),note,by:works[idx].assignedPartner||''});
+  saveData('works',works);closeModal();showToast('Note added');renderWorkDetail(workId);
+}
+function addPaymentModal(workId){
+  const w=(getData('works')||[]).find(x=>x.id===workId);if(!w)return;
+  openModal(`<div class="modal-backdrop"><div class="modal modal-sm"><div class="modal-header"><h3>💳 Record Payment</h3><button class="modal-close" onclick="closeModal()">✕</button></div><div class="modal-body"><div style="font-size:13px;margin-bottom:12px">Balance due: <strong style="color:var(--red)">${formatCurrency(w.balanceDue)}</strong></div><div class="form-group"><label>Amount (₹) <span class="req">*</span></label><input class="form-control" id="pay-amount" type="number" min="1" placeholder="Amount received"><div class="field-error" id="pay-amount-err"></div></div><div class="form-group" style="margin-top:10px"><label>Note</label><input class="form-control" id="pay-note" placeholder="NEFT, cheque no…"></div></div><div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-success" onclick="savePayment('${workId}')">Record</button></div></div></div>`);
+}
+function savePayment(workId){
+  clearFieldError('pay-amount');const amount=parseFloat(document.getElementById('pay-amount').value)||0;
+  if(amount<=0){showFieldError('pay-amount','Enter valid amount');return;}
+  const works=getData('works')||[],idx=works.findIndex(w=>w.id===workId);if(idx<0)return;
+  works[idx].advancePaid=(parseFloat(works[idx].advancePaid)||0)+amount;works[idx].balanceDue=calculateBalance(works[idx].feesAgreed,works[idx].advancePaid);
+  saveData('works',works);closeModal();showToast(`${formatCurrency(amount)} payment recorded`);renderWorkDetail(workId);
+}
+
+
+// ═══════════════════════════════════════
+// FIRM SETTINGS HELPERS
+// ═══════════════════════════════════════
+function getFirmSettings(){return getData('firmSettings')||{name:'',address:'',phone:'',email:''};}
+function saveFirmSettings(s){saveData('firmSettings',s);}
+function applyFirmName(){
+  const s=getFirmSettings();
+  const el=document.getElementById('headerFirmName');
+  if(el&&s.name) el.textContent=s.name+' ·';
+  else if(el) el.textContent='';
+  document.title=s.name?s.name+' — CORPTROMING ADVISORS · FirmTrack':'CORPTROMING ADVISORS · FirmTrack';
+}
+
+// ═══════════════════════════════════════
+// SETTINGS PAGE
+// ═══════════════════════════════════════
+function renderSettingsPage(){
+  const s=getFirmSettings();
+  document.getElementById('content').innerHTML=`
+    <div class="page-header"><div><h2>⚙️ Settings</h2><div class="subtitle">Firm configuration & data management</div></div></div>
+
+    <div class="settings-section">
+      <div class="settings-section-title">🏢 Firm Details</div>
+      <div class="settings-grid">
+        <div class="form-group full"><label>Firm Name</label><input class="form-control" id="s-name" value="${esc(s.name)}" placeholder="e.g. Sharma & Associates"></div>
+        <div class="form-group full"><label>Address</label><textarea class="form-control" id="s-address" rows="2" placeholder="Full address">${esc(s.address||'')}</textarea></div>
+        <div class="form-group"><label>Phone</label><input class="form-control" id="s-phone" value="${esc(s.phone||'')}" placeholder="+91 98765 43210"></div>
+        <div class="form-group"><label>Email</label><input class="form-control" id="s-email" value="${esc(s.email||'')}" placeholder="info@firm.com"></div>
+      </div>
+      <div style="margin-top:16px"><button class="btn btn-primary" onclick="saveSettings()">💾 Save Firm Details</button></div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-title">💾 Data Backup & Restore</div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <button class="btn btn-secondary" onclick="exportAllData()">📦 Export All Data (JSON)</button>
+        <label class="btn btn-secondary" style="cursor:pointer">📂 Import Data (JSON) <input type="file" accept=".json" style="display:none" onchange="importAllData(event)"></label>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:10px">Export creates a complete backup of all clients, works, partners and documents. Import will REPLACE all current data.</div>
+    </div>
+
+    <div class="settings-section danger-zone">
+      <div class="settings-section-title">⚠️ Danger Zone</div>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px">Permanently delete all data. This cannot be undone.</p>
+      <button class="btn btn-danger" onclick="clearAllDataPrompt()">🗑️ Clear All Data</button>
+    </div>
+
+    <div class="settings-section" style="background:var(--bg)">
+      <div class="settings-section-title">ℹ️ Quick Start Guide</div>
+      <ol style="font-size:13px;color:var(--text-secondary);line-height:2;padding-left:18px">
+        <li>Open this HTML file in any modern browser — works fully offline</li>
+        <li>Go to <strong>Settings</strong> → enter your firm name and contact details</li>
+        <li>Go to <strong>Partners</strong> → add all partners and associates</li>
+        <li>Go to <strong>Clients</strong> → add your first client with PAN/GST details</li>
+        <li>Go to <strong>Work Tracker</strong> → assign work, set deadlines, track stages</li>
+        <li>Use <strong>Dashboard</strong> to monitor overdue tasks and partner workloads</li>
+        <li>Use <strong>Reports</strong> to export data for reviews and billing</li>
+      </ol>
+    </div>`;
+}
+
+function saveSettings(){
+  const s={
+    name:document.getElementById('s-name').value.trim(),
+    address:document.getElementById('s-address').value.trim(),
+    phone:document.getElementById('s-phone').value.trim(),
+    email:document.getElementById('s-email').value.trim(),
+  };
+  saveFirmSettings(s);
+  applyFirmName();
+  showToast('Firm details saved');
+}
+
+function exportAllData(){
+  const backup={
+    firmSettings:getData('firmSettings'),
+    clients:getData('clients'),
+    works:getData('works'),
+    partners:getData('partners'),
+    documents:getData('documents'),
+    exportedAt:new Date().toISOString(),
+    version:'CORPTROMING ADVISORS · FirmTrack v6.0'
+  };
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='FirmTrack_Backup_'+todayISO().replace(/-/g,'')+'.json';
+  a.click();URL.revokeObjectURL(url);
+  showToast('Backup downloaded');
+}
+
+function importAllData(event){
+  const file=event.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      const data=JSON.parse(e.target.result);
+      if(data.clients)saveData('clients',data.clients);
+      if(data.works)saveData('works',data.works);
+      if(data.partners)saveData('partners',data.partners);
+      if(data.documents)saveData('documents',data.documents);
+      if(data.firmSettings)saveData('firmSettings',data.firmSettings);
+      saveData('seeded',true);
+      applyFirmName();
+      showToast('Data imported successfully');
+      navigate('dashboard');
+    }catch(err){showToast('Invalid backup file','error');}
+  };
+  reader.readAsText(file);
+}
+
+function clearAllDataPrompt(){
+  openModal(`<div class="modal-backdrop"><div class="modal modal-sm">
+    <div class="modal-header"><h3>⚠️ Clear All Data</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="confirm-text" style="color:var(--red)">This will permanently delete ALL clients, works, partners, and documents.</div>
+      <div class="confirm-sub">Type <strong>DELETE</strong> below to confirm:</div>
+      <input class="form-control" id="delete-confirm-input" style="margin-top:12px" placeholder="Type DELETE">
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-danger" onclick="confirmClearAll()">Clear Everything</button></div>
+  </div></div>`);
+}
+
+function confirmClearAll(){
+  const val=document.getElementById('delete-confirm-input').value.trim();
+  if(val!=='DELETE'){showToast('Type DELETE exactly to confirm','error');return;}
+  ['clients','works','partners','documents','firmSettings','seeded'].forEach(k=>localStorage.removeItem('firmtrack_'+k));
+  closeModal();showToast('All data cleared');navigate('dashboard');
+}
+
+// ═══════════════════════════════════════
+// REPORTS PAGE
+// ═══════════════════════════════════════
+let reportState={activeTab:'workStatus'};
+
+function renderReportsPage(params){
+  const tab=(params&&params.tab)||reportState.activeTab||'workStatus';
+  reportState.activeTab=tab;
+  const tabs=[
+    {id:'workStatus',label:'📋 Work Status'},
+    {id:'partnerPerf',label:'👤 Partner Perf.'},
+    {id:'clientLedger',label:'🧾 Client Ledger'},
+    {id:'financial',label:'💰 Financial'},
+    {id:'overdue',label:'⚠️ Overdue'},
+  ];
+  const tabsHtml=tabs.map(t=>`<div class="report-tab ${tab===t.id?'active':''}" onclick="switchReport('${t.id}')">${t.label}</div>`).join('');
+  document.getElementById('content').innerHTML=`
+    <div class="page-header"><div><h2>📈 Reports</h2><div class="subtitle">Export and analyse firm data</div></div></div>
+    <div class="report-tabs">${tabsHtml}</div>
+    <div id="report-content"></div>`;
+  renderActiveReport(tab);
+}
+
+function switchReport(tab){
+  reportState.activeTab=tab;
+  document.querySelectorAll('.report-tab').forEach(el=>el.classList.toggle('active',el.onclick&&el.onclick.toString().includes(tab)));
+  document.querySelectorAll('.report-tab').forEach(el=>{
+    el.classList.remove('active');
+    if(el.getAttribute('onclick')&&el.getAttribute('onclick').includes(`'${tab}'`))el.classList.add('active');
+  });
+  renderActiveReport(tab);
+}
+
+function renderActiveReport(tab){
+  switch(tab){
+    case 'workStatus':  renderReportWorkStatus(); break;
+    case 'partnerPerf': renderReportPartnerPerf(); break;
+    case 'clientLedger':renderReportClientLedger(); break;
+    case 'financial':   renderReportFinancial(); break;
+    case 'overdue':     renderReportOverdue(); break;
+  }
+}
+
+// ── REPORT 1: WORK STATUS ──
+function renderReportWorkStatus(){
+  const works=getData('works')||[],clients=getData('clients')||[],partners=getData('partners')||[];
+  const cm=Object.fromEntries(clients.map(c=>[c.id,c]));
+  const pm=Object.fromEntries(partners.map(p=>[p.id,p]));
+  const el=document.getElementById('report-content');
+
+  // Default: this month
+  const mStart=new Date();mStart.setDate(1);mStart.setHours(0,0,0,0);
+  const defFrom=mStart.toISOString().split('T')[0];
+  const defTo=addDays(todayISO(),30);
+
+  el.innerHTML=`
+    <div class="report-toolbar">
+      <input class="filter-input" type="date" id="r1-from" value="${defFrom}" style="width:140px">
+      <span style="font-size:12px;color:var(--text-muted)">to</span>
+      <input class="filter-input" type="date" id="r1-to" value="${defTo}" style="width:140px">
+      <select class="filter-input" id="r1-partner"><option value="">All Partners</option>${partners.map(p=>`<option value="${p.id}">${p.name}</option>`).join('')}</select>
+      <select class="filter-input" id="r1-service"><option value="">All Services</option>${SERVICE_TYPES.map(s=>`<option value="${s}">${s}</option>`).join('')}</select>
+      <select class="filter-input" id="r1-stage"><option value="">All Stages</option>${STAGES.map(s=>`<option value="${s}">${s}</option>`).join('')}</select>
+      <button class="btn btn-primary btn-sm" onclick="runReportWorkStatus()">Run Report</button>
+    </div>
+    <div id="r1-result"></div>`;
+  runReportWorkStatus();
+}
+
+function runReportWorkStatus(){
+  const works=getData('works')||[],clients=getData('clients')||[],partners=getData('partners')||[];
+  const cm=Object.fromEntries(clients.map(c=>[c.id,c]));
+  const pm=Object.fromEntries(partners.map(p=>[p.id,p]));
+  const from=document.getElementById('r1-from').value;
+  const to=document.getElementById('r1-to').value;
+  const fPartner=document.getElementById('r1-partner').value;
+  const fService=document.getElementById('r1-service').value;
+  const fStage=document.getElementById('r1-stage').value;
+
+  let filtered=works.filter(w=>{
+    const inRange=(!from||w.startDate>=from)&&(!to||w.startDate<=to);
+    return inRange&&(!fPartner||w.assignedPartner===fPartner)&&(!fService||w.serviceType===fService)&&(!fStage||w.stage===fStage);
+  });
+
+  const totalFees=filtered.reduce((s,w)=>s+(parseFloat(w.feesAgreed)||0),0);
+  const totalBal=filtered.reduce((s,w)=>s+(parseFloat(w.balanceDue)||0),0);
+
+  const rows=filtered.map(w=>{
+    const c=cm[w.clientId]||{},p=pm[w.assignedPartner]||{};
+    const urg=getWorkUrgency(w);
+    const status=urg==='overdue'?'⚠️ Overdue':urg==='today'?'🔥 Due Today':urg==='soon'?'⏰ Due Soon':['Completed','Invoice Sent'].includes(w.stage)?'✅ Done':'✔ On Track';
+    return`<tr><td>${esc(c.name||'—')}</td><td>${w.serviceType}</td><td>${p.name||'—'}</td><td>${stagePill(w.stage)}</td><td>${formatDate(w.startDate)}</td><td>${formatDate(w.deadline)}</td><td>${status}</td><td style="text-align:right">${formatCurrency(w.feesAgreed)}</td><td style="text-align:right;color:var(--red);font-weight:600">${formatCurrency(w.balanceDue)}</td></tr>`;
+  }).join('');
+
+  const tableId='r1-table';
+  document.getElementById('r1-result').innerHTML=`
+    <div class="card">
+      <div class="table-scroll"><table class="data-table" id="${tableId}">
+        <thead><tr><th>Client</th><th>Service</th><th>Partner</th><th>Stage</th><th>Start</th><th>Deadline</th><th>Status</th><th style="text-align:right">Fees (₹)</th><th style="text-align:right">Balance (₹)</th></tr></thead>
+        <tbody>
+          ${rows||'<tr><td colspan="9"><div class="empty-state">No work matches the selected filters</div></td></tr>'}
+          ${filtered.length?`<tr class="report-summary-row"><td colspan="6"><strong>TOTALS (${filtered.length} records)</strong></td><td></td><td style="text-align:right"><strong>${formatCurrency(totalFees)}</strong></td><td style="text-align:right"><strong>${formatCurrency(totalBal)}</strong></td></tr>`:''}
+        </tbody>
+      </table></div>
+      <div class="report-export-bar">
+        <button class="btn btn-secondary btn-sm" onclick="exportTableCSV('${tableId}','WorkStatus')">📄 Export CSV</button>
+        <button class="btn btn-secondary btn-sm" onclick="exportTableXLS('${tableId}','WorkStatus')">📊 Export Excel</button>
+        <button class="btn btn-secondary btn-sm" onclick="printReport('Work Status Report')">🖨️ Print</button>
+        <span style="font-size:12px;color:var(--text-muted);margin-left:8px">${filtered.length} records</span>
+      </div>
+    </div>`;
+}
+
+// ── REPORT 2: PARTNER PERFORMANCE ──
+function renderReportPartnerPerf(){
+  const works=getData('works')||[],partners=getData('partners')||[];
+  const pm=Object.fromEntries(partners.map(p=>[p.id,p]));
+  const tableId='r2-table';
+
+  const rows=partners.map(p=>{
+    const pw=works.filter(w=>w.assignedPartner===p.id);
+    const total=pw.length;
+    const completed=pw.filter(w=>['Completed','Invoice Sent'].includes(w.stage));
+    const onTime=completed.filter(w=>w.deadline>=w.stageHistory.find(h=>['Completed','Invoice Sent'].includes(h.stage))?.changedAt?.toString().split('T')[0]||w.deadline).length;
+    const late=completed.length-onTime;
+    const overdue=pw.filter(w=>isActive(w)&&isOverdue(w.deadline)).length;
+    const inProg=pw.filter(w=>['In Progress','Under Review','Work Assigned'].includes(w.stage)).length;
+    const rate=total>0?Math.round(completed.length/total*100):0;
+    return{p,total,completed:completed.length,onTime,late,overdue,inProg,rate};
+  });
+
+  const tableRows=rows.map(r=>`<tr>
+    <td><strong>${r.p.name}</strong></td><td><span class="btype-pill">${r.p.role}</span></td>
+    <td class="td-num">${r.total}</td>
+    <td class="td-num" style="color:var(--green)">${r.completed}</td>
+    <td class="td-num" style="color:var(--green)">${r.onTime}</td>
+    <td class="td-num" style="color:var(--yellow)">${r.late}</td>
+    <td class="td-num" style="color:var(--red)">${r.overdue}</td>
+    <td class="td-num" style="color:var(--accent)">${r.inProg}</td>
+    <td class="td-num"><strong style="color:${r.rate>=80?'var(--green)':r.rate>=50?'var(--yellow)':'var(--red)'}">${r.rate}%</strong></td>
+  </tr>`).join('');
+
+  document.getElementById('report-content').innerHTML=`
+    <div class="card">
+      <div class="table-scroll"><table class="data-table" id="${tableId}">
+        <thead><tr><th>Partner</th><th>Role</th><th style="text-align:right">Total</th><th style="text-align:right">Completed</th><th style="text-align:right">On Time</th><th style="text-align:right">Late</th><th style="text-align:right">Overdue</th><th style="text-align:right">In Progress</th><th style="text-align:right">Rate</th></tr></thead>
+        <tbody>${tableRows||'<tr><td colspan="9"><div class="empty-state">No partner data</div></td></tr>'}</tbody>
+      </table></div>
+      <div class="report-export-bar">
+        <button class="btn btn-secondary btn-sm" onclick="exportTableCSV('${tableId}','PartnerPerformance')">📄 Export CSV</button>
+        <button class="btn btn-secondary btn-sm" onclick="exportTableXLS('${tableId}','PartnerPerformance')">📊 Export Excel</button>
+        <button class="btn btn-secondary btn-sm" onclick="printReport('Partner Performance Report')">🖨️ Print</button>
+      </div>
+    </div>`;
+}
+
+// ── REPORT 3: CLIENT LEDGER ──
+function renderReportClientLedger(clientId){
+  const clients=getData('clients')||[],works=getData('works')||[],partners=getData('partners')||[],documents=getData('documents')||[];
+  const pm=Object.fromEntries(partners.map(p=>[p.id,p]));
+  const sel=clientId||(clients[0]&&clients[0].id)||'';
+
+  const selOpts=clients.map(c=>`<option value="${c.id}" ${c.id===sel?'selected':''}>${c.name}</option>`).join('');
+
+  document.getElementById('report-content').innerHTML=`
+    <div class="report-toolbar">
+      <select class="filter-input" id="r3-client" onchange="renderReportClientLedger(this.value)" style="min-width:220px">
+        <option value="">— Select Client —</option>${selOpts}
+      </select>
+    </div>
+    <div id="r3-result"></div>`;
+
+  if(!sel){document.getElementById('r3-result').innerHTML='<div class="empty-state">Select a client to view their ledger</div>';return;}
+
+  const c=clients.find(x=>x.id===sel);if(!c)return;
+  const cWorks=works.filter(w=>w.clientId===sel);
+  const cDocs=documents.filter(d=>d.clientId===sel);
+  const docByWork=Object.fromEntries(cDocs.map(d=>[d.workId,d]));
+  const totalFees=cWorks.reduce((s,w)=>s+(parseFloat(w.feesAgreed)||0),0);
+  const totalPaid=cWorks.reduce((s,w)=>s+(parseFloat(w.advancePaid)||0),0);
+  const totalBal=cWorks.reduce((s,w)=>s+(parseFloat(w.balanceDue)||0),0);
+
+  const allHistory=[];
+  cWorks.forEach(w=>w.stageHistory.forEach(sh=>allHistory.push({...sh,workService:w.serviceType,workId:w.id})));
+  allHistory.sort((a,b)=>b.changedAt-a.changedAt);
+
+  const tableId='r3-table';
+  const workRows=cWorks.map(w=>{
+    const p=pm[w.assignedPartner]||{};
+    const doc=docByWork[w.id];
+    const docStatus=doc?`✅${doc.received.length} / ⏳${doc.pending.length}`:'—';
+    return`<tr><td>${w.serviceType}</td><td>${stagePill(w.stage)}</td><td>${p.name||'—'}</td><td>${formatDate(w.startDate)}</td><td>${formatDate(w.deadline)}</td><td style="text-align:right">${formatCurrency(w.feesAgreed)}</td><td style="text-align:right">${formatCurrency(w.advancePaid)}</td><td style="text-align:right;color:var(--red);font-weight:600">${formatCurrency(w.balanceDue)}</td><td>${docStatus}</td></tr>`;
+  }).join('');
+
+  const histRows=allHistory.slice(0,20).map(e=>`<tr><td>${formatDateTime(e.changedAt)}</td><td>${e.workService}</td><td>${stagePill(e.stage.replace('(note)',''))}</td><td style="font-style:italic;color:var(--text-secondary)">${e.note||'—'}</td></tr>`).join('');
+
+  document.getElementById('r3-result').innerHTML=`
+    <div class="card" style="margin-bottom:14px">
+      <div class="card-header"><h3>🧾 ${esc(c.name)}</h3><span class="card-meta">${c.businessType} · ${c.status}</span></div>
+      <div class="card-body-pad">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+          <div class="stat-mini"><div class="sm-val" style="color:var(--accent)">${formatCurrency(totalFees)}</div><div class="sm-label">Total Fees</div></div>
+          <div class="stat-mini"><div class="sm-val" style="color:var(--green)">${formatCurrency(totalPaid)}</div><div class="sm-label">Paid</div></div>
+          <div class="stat-mini"><div class="sm-val" style="color:var(--red)">${formatCurrency(totalBal)}</div><div class="sm-label">Balance</div></div>
+          <div class="stat-mini"><div class="sm-val">${cWorks.length}</div><div class="sm-label">Works</div></div>
+        </div>
+        <div class="detail-section-title">📋 Work History</div>
+        <div class="table-scroll"><table class="data-table" id="${tableId}">
+          <thead><tr><th>Service</th><th>Stage</th><th>Partner</th><th>Start</th><th>Deadline</th><th style="text-align:right">Fees</th><th style="text-align:right">Paid</th><th style="text-align:right">Balance</th><th>Docs</th></tr></thead>
+          <tbody>
+            ${workRows||'<tr><td colspan="9"><div class="empty-state">No work yet</div></td></tr>'}
+            ${cWorks.length?`<tr class="report-summary-row"><td colspan="5"><strong>TOTALS</strong></td><td style="text-align:right"><strong>${formatCurrency(totalFees)}</strong></td><td style="text-align:right"><strong>${formatCurrency(totalPaid)}</strong></td><td style="text-align:right"><strong>${formatCurrency(totalBal)}</strong></td><td></td></tr>`:''}
+          </tbody>
+        </table></div>
+        ${histRows?`<div class="detail-section-title" style="margin-top:16px">🕑 Stage History (last 20)</div>
+        <div class="table-scroll"><table class="data-table">
+          <thead><tr><th>Date/Time</th><th>Work</th><th>Stage</th><th>Note</th></tr></thead>
+          <tbody>${histRows}</tbody>
+        </table></div>`:''}
+      </div>
+      <div class="report-export-bar">
+        <button class="btn btn-secondary btn-sm" onclick="exportTableCSV('${tableId}','ClientLedger_${esc(c.name).replace(/\s/g,'_')}')">📄 Export CSV</button>
+        <button class="btn btn-secondary btn-sm" onclick="exportTableXLS('${tableId}','ClientLedger_${esc(c.name).replace(/\s/g,'_')}')">📊 Export Excel</button>
+        <button class="btn btn-secondary btn-sm" onclick="printReport('Client Ledger — ${esc(c.name)}')">🖨️ Print</button>
+      </div>
+    </div>`;
+}
+
+// ── REPORT 4: FINANCIAL ──
+function renderReportFinancial(){
+  const works=getData('works')||[],clients=getData('clients')||[],partners=getData('partners')||[];
+  const pm=Object.fromEntries(partners.map(p=>[p.id,p]));
+  const el=document.getElementById('report-content');
+  const mStart=new Date();mStart.setMonth(mStart.getMonth()-2);mStart.setDate(1);
+  const defFrom=mStart.toISOString().split('T')[0];
+  const defTo=addDays(todayISO(),60);
+  el.innerHTML=`
+    <div class="report-toolbar">
+      <input class="filter-input" type="date" id="r4-from" value="${defFrom}" style="width:140px">
+      <span style="font-size:12px;color:var(--text-muted)">to</span>
+      <input class="filter-input" type="date" id="r4-to" value="${defTo}" style="width:140px">
+      <button class="btn btn-primary btn-sm" onclick="runReportFinancial()">Run Report</button>
+    </div>
+    <div id="r4-result"></div>`;
+  runReportFinancial();
+}
+
+function runReportFinancial(){
+  const works=getData('works')||[],partners=getData('partners')||[];
+  const pm=Object.fromEntries(partners.map(p=>[p.id,p]));
+  const from=document.getElementById('r4-from').value;
+  const to=document.getElementById('r4-to').value;
+  const filtered=works.filter(w=>(!from||w.startDate>=from)&&(!to||w.startDate<=to));
+
+  const totFees=filtered.reduce((s,w)=>s+(parseFloat(w.feesAgreed)||0),0);
+  const totPaid=filtered.reduce((s,w)=>s+(parseFloat(w.advancePaid)||0),0);
+  const totBal=filtered.reduce((s,w)=>s+(parseFloat(w.balanceDue)||0),0);
+
+  // By service
+  const byService={};
+  SERVICE_TYPES.forEach(s=>{ const ws=filtered.filter(w=>w.serviceType===s); if(ws.length)byService[s]={count:ws.length,fees:ws.reduce((a,w)=>a+(parseFloat(w.feesAgreed)||0),0),paid:ws.reduce((a,w)=>a+(parseFloat(w.advancePaid)||0),0),bal:ws.reduce((a,w)=>a+(parseFloat(w.balanceDue)||0),0)}; });
+
+  // By partner
+  const byPartner={};
+  partners.forEach(p=>{ const pw=filtered.filter(w=>w.assignedPartner===p.id); if(pw.length)byPartner[p.id]={name:p.name,count:pw.length,fees:pw.reduce((a,w)=>a+(parseFloat(w.feesAgreed)||0),0),paid:pw.reduce((a,w)=>a+(parseFloat(w.advancePaid)||0),0),bal:pw.reduce((a,w)=>a+(parseFloat(w.balanceDue)||0),0)}; });
+
+  const svcTableId='r4-svc-table';
+  const ptnTableId='r4-ptn-table';
+
+  document.getElementById('r4-result').innerHTML=`
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px">
+      <div class="payment-card blue"><div class="p-label">Total Fees Agreed</div><div class="p-val">${formatCurrency(totFees)}</div></div>
+      <div class="payment-card green"><div class="p-label">Total Collected</div><div class="p-val">${formatCurrency(totPaid)}</div></div>
+      <div class="payment-card red"><div class="p-label">Total Outstanding</div><div class="p-val">${formatCurrency(totBal)}</div></div>
+    </div>
+    <div class="fin-grid">
+      <div class="card">
+        <div class="card-header"><h3>📊 By Service Type</h3></div>
+        <div class="table-scroll"><table class="data-table" id="${svcTableId}">
+          <thead><tr><th>Service</th><th style="text-align:right">Count</th><th style="text-align:right">Fees</th><th style="text-align:right">Collected</th><th style="text-align:right">Balance</th></tr></thead>
+          <tbody>
+            ${Object.entries(byService).map(([s,v])=>`<tr><td>${s}</td><td class="td-num">${v.count}</td><td style="text-align:right">${formatCurrency(v.fees)}</td><td style="text-align:right;color:var(--green)">${formatCurrency(v.paid)}</td><td style="text-align:right;color:var(--red)">${formatCurrency(v.bal)}</td></tr>`).join('')||'<tr><td colspan="5"><div class="empty-state">No data</div></td></tr>'}
+            ${Object.keys(byService).length?`<tr class="report-summary-row"><td><strong>TOTAL</strong></td><td class="td-num">${filtered.length}</td><td style="text-align:right"><strong>${formatCurrency(totFees)}</strong></td><td style="text-align:right"><strong>${formatCurrency(totPaid)}</strong></td><td style="text-align:right"><strong>${formatCurrency(totBal)}</strong></td></tr>`:''}
+          </tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>👤 By Partner</h3></div>
+        <div class="table-scroll"><table class="data-table" id="${ptnTableId}">
+          <thead><tr><th>Partner</th><th style="text-align:right">Works</th><th style="text-align:right">Fees</th><th style="text-align:right">Collected</th><th style="text-align:right">Balance</th></tr></thead>
+          <tbody>
+            ${Object.values(byPartner).map(v=>`<tr><td class="td-partner">${v.name}</td><td class="td-num">${v.count}</td><td style="text-align:right">${formatCurrency(v.fees)}</td><td style="text-align:right;color:var(--green)">${formatCurrency(v.paid)}</td><td style="text-align:right;color:var(--red)">${formatCurrency(v.bal)}</td></tr>`).join('')||'<tr><td colspan="5"><div class="empty-state">No data</div></td></tr>'}
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+    <div class="report-export-bar">
+      <button class="btn btn-secondary btn-sm" onclick="exportTableCSV('${svcTableId}','Financial_ByService')">📄 Service CSV</button>
+      <button class="btn btn-secondary btn-sm" onclick="exportTableCSV('${ptnTableId}','Financial_ByPartner')">📄 Partner CSV</button>
+      <button class="btn btn-secondary btn-sm" onclick="exportTableXLS('${svcTableId}','Financial_ByService')">📊 Service Excel</button>
+      <button class="btn btn-secondary btn-sm" onclick="printReport('Financial Report')">🖨️ Print</button>
+    </div>`;
+}
+
+// ── REPORT 5: OVERDUE ──
+function renderReportOverdue(){
+  const works=getData('works')||[],clients=getData('clients')||[],partners=getData('partners')||[];
+  const cm=Object.fromEntries(clients.map(c=>[c.id,c]));
+  const pm=Object.fromEntries(partners.map(p=>[p.id,p]));
+  const today=todayISO();
+  const overdue=works.filter(w=>isActive(w)&&isOverdue(w.deadline));
+  overdue.sort((a,b)=>a.deadline.localeCompare(b.deadline));// most overdue first
+
+  const tableId='r5-table';
+  const rows=overdue.map(w=>{
+    const c=cm[w.clientId]||{},p=pm[w.assignedPartner]||{};
+    const daysOver=Math.floor((new Date(today)-new Date(w.deadline))/(86400000));
+    return`<tr><td><strong style="cursor:pointer;color:var(--accent)" onclick="navigate('work',{view:'${w.id}'})">${esc(c.name||'—')}</strong></td><td>${w.serviceType}</td><td>${p.name||'—'}</td><td style="color:var(--red);font-weight:600">${formatDate(w.deadline)}</td><td style="color:var(--red);font-weight:700;text-align:right">${daysOver}d</td><td>${stagePill(w.stage)}</td><td style="text-align:right;color:var(--red)">${formatCurrency(w.balanceDue)}</td></tr>`;
+  }).join('');
+
+  const totalFeesPending=overdue.reduce((s,w)=>s+(parseFloat(w.balanceDue)||0),0);
+
+  document.getElementById('report-content').innerHTML=`
+    <div class="card">
+      <div class="card-header">
+        <h3>⚠️ Overdue Work — ${overdue.length} tasks</h3>
+        <span class="card-meta" style="color:var(--red);font-weight:600">₹${formatCurrency(totalFeesPending)} fees pending</span>
+      </div>
+      <div class="table-scroll"><table class="data-table" id="${tableId}">
+        <thead><tr><th>Client</th><th>Service</th><th>Partner</th><th>Deadline</th><th style="text-align:right">Days Over</th><th>Stage</th><th style="text-align:right">Fees Pending</th></tr></thead>
+        <tbody>
+          ${rows||'<tr><td colspan="7"><div class="empty-state" style="color:var(--green)">🎉 No overdue work! Everything is on track.</div></td></tr>'}
+          ${overdue.length?`<tr class="report-summary-row"><td colspan="6"><strong>TOTAL FEES PENDING</strong></td><td style="text-align:right"><strong>${formatCurrency(totalFeesPending)}</strong></td></tr>`:''}
+        </tbody>
+      </table></div>
+      <div class="report-export-bar">
+        <button class="btn btn-secondary btn-sm" onclick="exportTableCSV('${tableId}','OverdueReport')">📄 Export CSV</button>
+        <button class="btn btn-secondary btn-sm" onclick="exportTableXLS('${tableId}','OverdueReport')">📊 Export Excel</button>
+        <button class="btn btn-secondary btn-sm" onclick="printReport('Overdue Report')">🖨️ Print</button>
+        <span style="font-size:12px;color:var(--red);margin-left:8px;font-weight:600">${overdue.length} overdue tasks</span>
+      </div>
+    </div>`;
+}
+
+// ═══════════════════════════════════════
+// EXPORT FUNCTIONS
+// ═══════════════════════════════════════
+function tableToCSVData(tableId){
+  const table=document.getElementById(tableId);if(!table)return'';
+  const rows=[];
+  table.querySelectorAll('tr').forEach(tr=>{
+    const cells=[];
+    tr.querySelectorAll('th,td').forEach(td=>{
+      let txt=td.innerText.replace(/\n/g,' ').trim();
+      if(txt.includes(',')||txt.includes('"'))txt='"'+txt.replace(/"/g,'""')+'"';
+      cells.push(txt);
+    });
+    rows.push(cells.join(','));
+  });
+  return rows.join('\n');
+}
+
+function exportTableCSV(tableId,reportName){
+  const csv=tableToCSVData(tableId);
+  if(!csv){showToast('No data to export','error');return;}
+  const dateStr=todayISO().replace(/-/g,'');
+  const filename=reportName+'_'+dateStr+'.csv';
+  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=filename;a.click();
+  URL.revokeObjectURL(url);
+  showToast('CSV downloaded: '+filename);
+}
+
+function exportTableXLS(tableId,reportName){
+  const table=document.getElementById(tableId);if(!table){showToast('No data','error');return;}
+  const dateStr=todayISO().replace(/-/g,'');
+  const filename=reportName+'_'+dateStr+'.xls';
+  // Build HTML table that Excel can open
+  const html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>Report</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head><body>'+table.outerHTML+'</body></html>';
+  const blob=new Blob([html],{type:'application/vnd.ms-excel;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=filename;a.click();
+  URL.revokeObjectURL(url);
+  showToast('Excel downloaded: '+filename);
+}
+
+function printReport(title){
+  const firm=getFirmSettings();
+  const firmLine=firm.name?firm.name+(firm.phone?' · '+firm.phone:''):'CORPTROMING ADVISORS · FirmTrack';
+  // Add print header/footer
+  const ph=document.querySelector('.print-header')||document.createElement('div');
+  ph.className='print-header';
+  ph.innerHTML=`<h1>${firmLine}</h1><p>${title} — Generated on ${formatDate(todayISO())}</p>`;
+  const pf=document.querySelector('.print-footer')||document.createElement('div');
+  pf.className='print-footer';
+  pf.textContent='Generated on '+formatDate(todayISO())+' · CORPTROMING ADVISORS · FirmTrack';
+  const content=document.getElementById('content');
+  content.insertBefore(ph,content.firstChild);
+  content.appendChild(pf);
+  window.print();
+  ph.remove();pf.remove();
+}
+
+// ═══════════════════════════════════════
+// LOGIN
+// ═══════════════════════════════════════
+
+function doLogin() {
+  const user = document.getElementById('login-username').value.trim();
+  const pass = document.getElementById('login-password').value;
+  const err  = document.getElementById('login-err');
+  document.getElementById('login-username').classList.remove('login-error');
+  document.getElementById('login-password').classList.remove('login-error');
+  err.textContent = '';
+
+  if(user === 'Priyesh' && pass === '12345678') {
+    const ls = document.getElementById('login-screen');
+    ls.style.transition = 'opacity 0.4s';
+    ls.style.opacity = '0';
+    setTimeout(() => { ls.style.display = 'none'; }, 400);
+    showToast('Welcome, Priyesh! 👋');
+  } else {
+    err.textContent = '❌ Invalid login ID or password. Please try again.';
+    document.getElementById('login-username').classList.add('login-error');
+    document.getElementById('login-password').classList.add('login-error');
+    document.getElementById('login-password').value = '';
+    document.getElementById('login-password').focus();
+  }
+}
+
+// ═══════════════════════════════════════
+// GOOGLE DRIVE SYNC (notice-only)
+// ═══════════════════════════════════════
+// Note: Direct browser-to-Google Drive write requires OAuth2 / Google Picker API integration
+// with a server-side token exchange (not possible in a purely offline HTML file for security reasons).
+// Data is saved to localStorage (persists in browser). To sync to Drive, export CSV/Excel
+// from the Reports page and upload to: https://drive.google.com/drive/folders/1lGwn6hd4_cy1cZbqpoakHEDHdgXdUEwu
+const GDRIVE_FOLDER = 'https://drive.google.com/drive/folders/1lGwn6hd4_cy1cZbqpoakHEDHdgXdUEwu?usp=drive_link';
+
+function openGDriveFolder() {
+  window.open(GDRIVE_FOLDER, '_blank');
+}
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+(function init() {
+  seedSampleData();
+  setHeaderDate();
+  applyFirmName();
+  navigate('dashboard');
+  setInterval(runDeadlineEngine, 60000);
+})();
+</script>
+</body>
+</html>
